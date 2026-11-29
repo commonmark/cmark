@@ -59,8 +59,10 @@ static void S_out(cmark_renderer *renderer, const char *source, bool wrap,
     }
 
     len = cmark_utf8proc_iterate((const uint8_t *)source + i, length - i, &c);
-    if (len == -1) { // error condition
-      return;        // return without rendering rest of string
+    if (len < 0) {
+      // Replace the invalid byte and continue rendering the remaining text.
+      c = 0xFFFD;
+      len = 1;
     }
     nextc = source[i + len];
     if (c == 32 && wrap) {
