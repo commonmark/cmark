@@ -207,12 +207,14 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node,
     break;
 
   case CMARK_NODE_LINEBREAK:
+    CR();
     LIT(".PD 0\n.P\n.PD");
     CR();
     break;
 
   case CMARK_NODE_SOFTBREAK:
     if (options & CMARK_OPT_HARDBREAKS) {
+      CR();
       LIT(".PD 0\n.P\n.PD");
       CR();
     } else if (renderer->width == 0 && !(CMARK_OPT_NOBREAKS & options)) {

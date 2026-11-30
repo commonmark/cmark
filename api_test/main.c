@@ -657,6 +657,41 @@ static void render_man(test_batch_runner *runner) {
          "render document without wrapping");
   free(man);
   cmark_node_free(doc);
+
+  static const char hardbreak[] = "foo  \nbar\n";
+  doc =
+      cmark_parse_document(hardbreak, sizeof(hardbreak) - 1, CMARK_OPT_DEFAULT);
+  man = cmark_render_man(doc, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, man, ".PP\nfoo\n.PD 0\n.P\n.PD\nbar\n",
+         "render hard line break");
+  free(man);
+  man = cmark_render_man(doc, CMARK_OPT_DEFAULT, 20);
+  STR_EQ(runner, man, ".PP\nfoo\n.PD 0\n.P\n.PD\nbar\n",
+         "render hard line break with wrapping");
+  free(man);
+  cmark_node_free(doc);
+
+  static const char softbreak[] = "foo\nbar\n";
+  doc =
+      cmark_parse_document(softbreak, sizeof(softbreak) - 1, CMARK_OPT_DEFAULT);
+  man = cmark_render_man(doc, CMARK_OPT_HARDBREAKS, 0);
+  STR_EQ(runner, man, ".PP\nfoo\n.PD 0\n.P\n.PD\nbar\n",
+         "render soft break with CMARK_OPT_HARDBREAKS");
+  free(man);
+  man = cmark_render_man(doc, CMARK_OPT_HARDBREAKS | CMARK_OPT_NOBREAKS, 20);
+  STR_EQ(runner, man, ".PP\nfoo\n.PD 0\n.P\n.PD\nbar\n",
+         "render soft break with HARDBREAKS and NOBREAKS");
+  free(man);
+  cmark_node_free(doc);
+
+  static const char consecutive[] = "foo\\\n\\\nbar\n";
+  doc = cmark_parse_document(consecutive, sizeof(consecutive) - 1,
+                             CMARK_OPT_DEFAULT);
+  man = cmark_render_man(doc, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, man, ".PP\nfoo\n.PD 0\n.P\n.PD\n.PD 0\n.P\n.PD\nbar\n",
+         "render consecutive hard line breaks");
+  free(man);
+  cmark_node_free(doc);
 }
 
 static void render_latex(test_batch_runner *runner) {
