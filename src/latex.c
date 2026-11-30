@@ -190,9 +190,9 @@ static link_type get_link_type(cmark_node *node) {
       realurllen -= 7;
       isemail = true;
     }
-    if (realurllen == link_text->len &&
-        strncmp(realurl, (char *)link_text->data,
-                link_text->len) == 0) {
+    if (link_text->type == CMARK_NODE_TEXT && link_text->next == NULL &&
+        realurllen > 0 && realurllen == link_text->len &&
+        strncmp(realurl, (char *)link_text->data, link_text->len) == 0) {
       if (isemail) {
         return EMAIL_AUTOLINK;
       } else {
