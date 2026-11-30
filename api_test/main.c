@@ -727,6 +727,45 @@ static void render_latex(test_batch_runner *runner) {
          "enumerate counter ignores bullet list nesting");
   free(latex);
   cmark_node_free(nested_doc);
+
+  static const struct {
+    const char *markdown;
+    const char *expected;
+  } link_cases[] = {
+      {"[*a*](mailto:)", "\\href{mailto:}{\\emph{a}}\n"},
+      {"[http://example.com*foo*](http://example.com)",
+       "\\href{http://example.com}{http://example.com\\emph{foo}}\n"},
+      {"[user@example.com*foo*](mailto:user@example.com)",
+       "\\href{mailto:user@example.com}{user@example.com\\emph{foo}}\n"},
+      {"[`http://example.com`](http://example.com)",
+       "\\href{http://example.com}{\\texttt{http://example.com}}\n"},
+      {"[`user@example.com`](mailto:user@example.com)",
+       "\\href{mailto:user@example.com}{\\texttt{user@example.com}}\n"},
+      {"<http://example.com>", "\\url{http://example.com}\n"},
+      {"<user@example.com>",
+       "\\href{mailto:user@example.com}{\\nolinkurl{user@example.com}}\n"},
+  };
+  for (size_t i = 0; i < sizeof(link_cases) / sizeof(link_cases[0]); i++) {
+    cmark_node *link_doc = cmark_parse_document(
+        link_cases[i].markdown, strlen(link_cases[i].markdown),
+        CMARK_OPT_DEFAULT);
+    latex = cmark_render_latex(link_doc, CMARK_OPT_DEFAULT, 0);
+    STR_EQ(runner, latex, link_cases[i].expected, link_cases[i].markdown);
+    free(latex);
+    cmark_node_free(link_doc);
+  }
+
+  cmark_node *mailto_link = cmark_node_new(CMARK_NODE_LINK);
+  cmark_node_set_url(mailto_link, "mailto:");
+  cmark_node_append_child(mailto_link, cmark_node_new(CMARK_NODE_TEXT));
+  latex = cmark_render_latex(mailto_link, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, latex, "\\href{mailto:}{}", "mailto with empty text");
+  free(latex);
+  cmark_node_append_child(mailto_link, cmark_node_new(CMARK_NODE_TEXT));
+  latex = cmark_render_latex(mailto_link, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, latex, "\\href{mailto:}{}", "mailto with empty texts");
+  free(latex);
+  cmark_node_free(mailto_link);
 }
 
 static void render_commonmark(test_batch_runner *runner) {
