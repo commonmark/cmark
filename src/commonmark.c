@@ -57,7 +57,7 @@ static inline void outc(cmark_renderer *renderer, cmark_escaping escape,
   if (needs_escaping) {
     if (escape == URL && cmark_isspace(c)) {
       // use percent encoding for spaces
-      snprintf(encoded, ENCODED_SIZE, "%%%2X", c);
+      snprintf(encoded, ENCODED_SIZE, "%%%02X", c);
       cmark_strbuf_puts(renderer->buffer, encoded);
       renderer->column += 3;
     } else if (cmark_ispunct(c)) {

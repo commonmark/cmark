@@ -863,6 +863,18 @@ static void render_commonmark(test_batch_runner *runner) {
   free(commonmark);
   cmark_node_free(tilde_fence_doc);
 
+  // Whitespace in a link destination is percent encoded.  A tab has to come
+  // out as %09; "% 9" would end the destination at the space, so the link
+  // text and title would be reparsed as paragraph text.
+  static const char tab_url[] = "[a](x&#9;y \"[t](u)\")\n";
+  cmark_node *tab_url_doc =
+      cmark_parse_document(tab_url, sizeof(tab_url) - 1, CMARK_OPT_DEFAULT);
+  commonmark = cmark_render_commonmark(tab_url_doc, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, commonmark, "[a](x%09y \"[t](u)\")\n",
+         "percent encode a tab in a link destination");
+  free(commonmark);
+  cmark_node_free(tab_url_doc);
+
   cmark_node_free(text);
   cmark_node_free(doc);
 }
