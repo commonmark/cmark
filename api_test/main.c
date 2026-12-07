@@ -879,6 +879,29 @@ static void render_commonmark(test_batch_runner *runner) {
   cmark_node_free(doc);
 }
 
+static void render_invalid_utf8(test_batch_runner *runner) {
+  static const char markdown[] = "caf\xe9 au lait\n";
+  cmark_node *doc =
+      cmark_parse_document(markdown, sizeof(markdown) - 1, CMARK_OPT_DEFAULT);
+
+  char *commonmark = cmark_render_commonmark(doc, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, commonmark, "caf" UTF8_REPL " au lait\n",
+         "commonmark renders text after invalid UTF-8");
+  free(commonmark);
+
+  char *latex = cmark_render_latex(doc, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, latex, "caf" UTF8_REPL " au lait\n",
+         "latex renders text after invalid UTF-8");
+  free(latex);
+
+  char *man = cmark_render_man(doc, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, man, ".PP\ncaf" UTF8_REPL " au lait\n",
+         "man renders text after invalid UTF-8");
+  free(man);
+
+  cmark_node_free(doc);
+}
+
 static void utf8(test_batch_runner *runner) {
   // Ranges
   test_char(runner, 1, "\x01", "valid utf8 01");
@@ -1401,6 +1424,7 @@ int main(void) {
   render_man(runner);
   render_latex(runner);
   render_commonmark(runner);
+  render_invalid_utf8(runner);
   utf8(runner);
   line_endings(runner);
   numeric_entities(runner);
