@@ -875,6 +875,29 @@ static void render_commonmark(test_batch_runner *runner) {
   free(commonmark);
   cmark_node_free(tab_url_doc);
 
+  // Indentation encoded as text in the input belongs to the paragraph,
+  // even when the CommonMark renderer is allowed to wrap its output.
+  static const char leading_spaces[] =
+      "&#32;&#32;&#32;&#32;plain words\n\n"
+      "> &#32;quoted\n\n"
+      "- &#32;&#32;listed\n\n"
+      "after a break\\\n&#32;continued\n";
+  cmark_node *spaces_doc = cmark_parse_document(
+      leading_spaces, sizeof(leading_spaces) - 1, CMARK_OPT_DEFAULT);
+  char *expected_html = cmark_render_html(spaces_doc, CMARK_OPT_DEFAULT);
+  for (int wrap = 0; wrap <= 1; ++wrap) {
+    commonmark = cmark_render_commonmark(spaces_doc, CMARK_OPT_DEFAULT,
+                                        wrap ? 80 : 0);
+    char *actual_html =
+        cmark_markdown_to_html(commonmark, strlen(commonmark), CMARK_OPT_DEFAULT);
+    STR_EQ(runner, actual_html, expected_html,
+           "leading spaces in text survive a CommonMark round trip");
+    free(actual_html);
+    free(commonmark);
+  }
+  free(expected_html);
+  cmark_node_free(spaces_doc);
+
   cmark_node_free(text);
   cmark_node_free(doc);
 }

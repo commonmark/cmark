@@ -325,9 +325,19 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node,
     }
     break;
 
-  case CMARK_NODE_TEXT:
-    OUT(cmark_node_get_literal(node), allow_wrap, NORMAL);
+  case CMARK_NODE_TEXT: {
+    const char *literal = cmark_node_get_literal(node);
+    // Indentation is block syntax. Emit leading text spaces as entities so
+    // they survive parsing, including after a pending line break or list marker.
+    if (renderer->begin_content || renderer->need_cr) {
+      while (*literal == ' ') {
+        LIT("&#32;");
+        literal++;
+      }
+    }
+    OUT(literal, allow_wrap, NORMAL);
     break;
+  }
 
   case CMARK_NODE_LINEBREAK:
     if (!(CMARK_OPT_HARDBREAKS & options)) {
