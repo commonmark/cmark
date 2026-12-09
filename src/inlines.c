@@ -44,8 +44,11 @@ typedef struct bracket {
   struct bracket *previous;
   cmark_node *inl_text;
   bufsize_t position;
+  // Value of the subject's link_count when this bracket was pushed. A link
+  // opener stays active only while the two are equal; once a link has been
+  // formed inside it, it can no longer become a link itself.
+  bufsize_t link_count;
   bool image;
-  bool active;
   bool bracket_after;
 } bracket;
 
@@ -65,9 +68,10 @@ typedef struct {
   cmark_reference_map *refmap;
   delimiter *last_delim;
   bracket *last_bracket;
+  // Number of links formed so far in this subject.
+  bufsize_t link_count;
   bufsize_t backticks[MAXBACKTICKS + 1];
   bool scanned_for_backticks;
-  bool no_link_openers;
 } subject;
 
 static inline bool S_is_line_end_char(char c) {
@@ -205,11 +209,11 @@ static void subject_from_buf(cmark_mem *mem, int line_number, int block_offset, 
   e->refmap = refmap;
   e->last_delim = NULL;
   e->last_bracket = NULL;
+  e->link_count = 0;
   for (i = 0; i <= MAXBACKTICKS; i++) {
     e->backticks[i] = 0;
   }
   e->scanned_for_backticks = false;
-  e->no_link_openers = true;
 }
 
 static inline int isbacktick(int c) { return (c == '`'); }
@@ -551,15 +555,12 @@ static void push_bracket(subject *subj, bool image, cmark_node *inl_text) {
     subj->last_bracket->bracket_after = true;
   }
   b->image = image;
-  b->active = true;
+  b->link_count = subj->link_count;
   b->inl_text = inl_text;
   b->previous = subj->last_bracket;
   b->position = subj->pos;
   b->bracket_after = false;
   subj->last_bracket = b;
-  if (!image) {
-    subj->no_link_openers = false;
-  }
 }
 
 // Assumes the subject has a c at the current position.
@@ -1158,7 +1159,7 @@ static cmark_node *handle_close_bracket(subject *subj) {
   // Now we check to see if it's a link/image.
   is_image = opener->image;
 
-  if (!is_image && subj->no_link_openers) {
+  if (!is_image && opener->link_count != subj->link_count) {
     // take delimiter off stack
     pop_bracket(subj);
     return make_str(subj, subj->pos - 1, subj->pos - 1, cmark_chunk_literal("]"));
@@ -1259,11 +1260,12 @@ match:
   process_emphasis(subj, opener->position);
   pop_bracket(subj);
 
-  // Now, if we have a link, we also want to deactivate links until
-  // we get a new opener. (This code can be removed if we decide to allow links
-  // inside links.)
+  // Links may not contain other links, at any level of nesting, so bumping
+  // the count deactivates every link opener still on the stack: an enclosing
+  // [ can no longer be turned into a link wrapping the one just created.
+  // (This can be removed if we decide to allow links inside links.)
   if (!is_image) {
-    subj->no_link_openers = true;
+    subj->link_count++;
   }
 
   return NULL;
