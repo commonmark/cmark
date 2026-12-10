@@ -21,12 +21,14 @@
 
 // Functions to convert cmark_nodes to commonmark strings.
 
+static inline bool ends_with_digit(const cmark_strbuf *buf) {
+  return buf->size > 0 && cmark_isdigit(buf->ptr[buf->size - 1]);
+}
+
 static inline void outc(cmark_renderer *renderer, cmark_escaping escape,
                         int32_t c, unsigned char nextc) {
   bool needs_escaping = false;
-  bool follows_digit =
-      renderer->buffer->size > 0 &&
-      cmark_isdigit(renderer->buffer->ptr[renderer->buffer->size - 1]);
+  bool follows_digit = ends_with_digit(renderer->buffer);
   char encoded[ENCODED_SIZE];
   int options = renderer->options;
 
@@ -327,11 +329,10 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node,
 
   case CMARK_NODE_TEXT: {
     const char *literal = cmark_node_get_literal(node);
-    // Indentation is block syntax. Emit leading text spaces as entities so
-    // they survive parsing, including after a pending line break or list marker.
-    if (renderer->begin_content || renderer->need_cr) {
+    // begin_content stays set through digits that may form a list marker.
+    if (renderer->need_cr ||
+        (renderer->begin_content && !ends_with_digit(renderer->buffer))) {
       while (*literal == ' ') {
-        LIT("&#32;");
         literal++;
       }
     }
