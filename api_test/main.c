@@ -798,9 +798,9 @@ static void render_commonmark(test_batch_runner *runner) {
   free(commonmark);
 
   cmark_node *text = cmark_node_new(CMARK_NODE_TEXT);
-  cmark_node_set_literal(text, "Hi");
+  cmark_node_set_literal(text, "    Hi");
   commonmark = cmark_render_commonmark(text, CMARK_OPT_DEFAULT, 0);
-  STR_EQ(runner, commonmark, "Hi", "render single inline node");
+  STR_EQ(runner, commonmark, "    Hi", "keep leading spaces in a single inline");
   free(commonmark);
 
   static const char empty_item[] = "> - a\n"
@@ -874,6 +874,27 @@ static void render_commonmark(test_batch_runner *runner) {
          "percent encode a tab in a link destination");
   free(commonmark);
   cmark_node_free(tab_url_doc);
+
+  // Leading text spaces must not turn a paragraph into an indented code block.
+  static const char leading_spaces[] =
+      "&#32;\n\n"
+      "&#32;&#32;&#32;&#32;plain words\n\n"
+      "> &#32;quoted\n\n"
+      "- &#32;&#32;listed\n\n"
+      "after a break\\\n&#32;continued\n";
+  cmark_node *spaces_doc = cmark_parse_document(
+      leading_spaces, sizeof(leading_spaces) - 1, CMARK_OPT_DEFAULT);
+  for (int wrap = 0; wrap <= 1; ++wrap) {
+    commonmark = cmark_render_commonmark(spaces_doc, CMARK_OPT_DEFAULT,
+                                        wrap ? 80 : 0);
+    STR_EQ(runner, commonmark, "plain words\n\n"
+                               "> quoted\n\n"
+                               "- listed\n\n"
+                               "after a break\\\ncontinued\n",
+           "omit spaces at the start of content");
+    free(commonmark);
+  }
+  cmark_node_free(spaces_doc);
 
   cmark_node_free(text);
   cmark_node_free(doc);

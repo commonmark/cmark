@@ -320,6 +320,7 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node,
     break;
 
   case CMARK_NODE_PARAGRAPH:
+    renderer->trim_leading_spaces = entering;
     if (!entering) {
       BLANKLINE();
     }
