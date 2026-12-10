@@ -21,14 +21,12 @@
 
 // Functions to convert cmark_nodes to commonmark strings.
 
-static inline bool ends_with_digit(const cmark_strbuf *buf) {
-  return buf->size > 0 && cmark_isdigit(buf->ptr[buf->size - 1]);
-}
-
 static inline void outc(cmark_renderer *renderer, cmark_escaping escape,
                         int32_t c, unsigned char nextc) {
   bool needs_escaping = false;
-  bool follows_digit = ends_with_digit(renderer->buffer);
+  bool follows_digit =
+      renderer->buffer->size > 0 &&
+      cmark_isdigit(renderer->buffer->ptr[renderer->buffer->size - 1]);
   char encoded[ENCODED_SIZE];
   int options = renderer->options;
 
@@ -322,23 +320,15 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node,
     break;
 
   case CMARK_NODE_PARAGRAPH:
+    renderer->trim_leading_spaces = entering;
     if (!entering) {
       BLANKLINE();
     }
     break;
 
-  case CMARK_NODE_TEXT: {
-    const char *literal = cmark_node_get_literal(node);
-    // begin_content stays set through digits that may form a list marker.
-    if (renderer->need_cr ||
-        (renderer->begin_content && !ends_with_digit(renderer->buffer))) {
-      while (*literal == ' ') {
-        literal++;
-      }
-    }
-    OUT(literal, allow_wrap, NORMAL);
+  case CMARK_NODE_TEXT:
+    OUT(cmark_node_get_literal(node), allow_wrap, NORMAL);
     break;
-  }
 
   case CMARK_NODE_LINEBREAK:
     if (!(CMARK_OPT_HARDBREAKS & options)) {

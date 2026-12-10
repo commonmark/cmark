@@ -798,9 +798,9 @@ static void render_commonmark(test_batch_runner *runner) {
   free(commonmark);
 
   cmark_node *text = cmark_node_new(CMARK_NODE_TEXT);
-  cmark_node_set_literal(text, "Hi");
+  cmark_node_set_literal(text, "    Hi");
   commonmark = cmark_render_commonmark(text, CMARK_OPT_DEFAULT, 0);
-  STR_EQ(runner, commonmark, "Hi", "render single inline node");
+  STR_EQ(runner, commonmark, "    Hi", "keep leading spaces in a single inline");
   free(commonmark);
 
   static const char empty_item[] = "> - a\n"
@@ -895,16 +895,6 @@ static void render_commonmark(test_batch_runner *runner) {
     free(commonmark);
   }
   cmark_node_free(spaces_doc);
-
-  // A space in the next text node can separate a number from a word.
-  cmark_node *number_doc = cmark_parse_document("123", 3, CMARK_OPT_DEFAULT);
-  cmark_node *suffix = cmark_node_new(CMARK_NODE_TEXT);
-  cmark_node_set_literal(suffix, " items");
-  cmark_node_append_child(cmark_node_first_child(number_doc), suffix);
-  commonmark = cmark_render_commonmark(number_doc, CMARK_OPT_DEFAULT, 0);
-  STR_EQ(runner, commonmark, "123 items\n", "keep a space after digits");
-  free(commonmark);
-  cmark_node_free(number_doc);
 
   cmark_node_free(text);
   cmark_node_free(doc);

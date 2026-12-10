@@ -50,6 +50,14 @@ static void S_out(cmark_renderer *renderer, const char *source, bool wrap,
     renderer->need_cr -= 1;
   }
 
+  // Paragraph content can start after a block quote or list marker.
+  if (renderer->trim_leading_spaces && escape == NORMAL &&
+      (renderer->begin_line || renderer->column == renderer->prefix->size)) {
+    while (source[i] == ' ') {
+      i++;
+    }
+  }
+
   while (i < length) {
     if (renderer->begin_line) {
       cmark_strbuf_put(renderer->buffer, renderer->prefix->ptr,
@@ -165,7 +173,7 @@ char *cmark_render(cmark_node *root, int options, int width,
   cmark_renderer renderer = {options,
                              mem,    &buf,    &pref,      0,      width,
                              0,      0,       true,       true,   false,
-                             false,  NULL,
+                             false,  false,  NULL,
                              outc,   S_cr,    S_blankline, S_out};
 
   while ((ev_type = cmark_iter_next(iter)) != CMARK_EVENT_DONE) {
