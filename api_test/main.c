@@ -875,6 +875,35 @@ static void render_commonmark(test_batch_runner *runner) {
   free(commonmark);
   cmark_node_free(tab_url_doc);
 
+  // An info string can hold a line ending, which would end the opening fence
+  // line early; the rest of the info string then starts a new line that
+  // closes the block, so the code is parsed as markdown again.
+  static const char info_break[] = "```&#96;&#10;~~~\n"
+                                   "<script>alert(1)</script>\n"
+                                   "```\n";
+  cmark_node *info_break_doc =
+      cmark_parse_document(info_break, sizeof(info_break) - 1,
+                           CMARK_OPT_DEFAULT);
+  commonmark = cmark_render_commonmark(info_break_doc, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, commonmark,
+         "~~~ `&#10;~~~\n<script>alert(1)</script>\n~~~\n",
+         "escape a line ending in a code fence info string");
+  free(commonmark);
+  cmark_node_free(info_break_doc);
+
+  // An ampersand in an info string has to stay one, or it would decode to a
+  // line ending the next time round.
+  static const char info_amp[] = "``` a&amp;#10;~~~\n"
+                                 "<b>x</b>\n"
+                                 "```\n";
+  cmark_node *info_amp_doc =
+      cmark_parse_document(info_amp, sizeof(info_amp) - 1, CMARK_OPT_DEFAULT);
+  commonmark = cmark_render_commonmark(info_amp_doc, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, commonmark, "``` a\\&#10;~~~\n<b>x</b>\n```\n",
+         "escape an ampersand in a code fence info string");
+  free(commonmark);
+  cmark_node_free(info_amp_doc);
+
   cmark_node_free(text);
   cmark_node_free(doc);
 }
