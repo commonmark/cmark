@@ -52,7 +52,11 @@ static inline void outc(cmark_renderer *renderer, cmark_escaping escape,
         (c == '`' || c == '<' || c == '>' || cmark_isspace(c) || c == '\\' ||
          c == ')' || c == '(')) ||
        (escape == TITLE &&
-        (c == '`' || c == '<' || c == '>' || c == '"' || c == '\\')));
+        (c == '`' || c == '<' || c == '>' || c == '"' || c == '\\')) ||
+       // A code block's info string is the rest of the opening fence line
+       // and is unescaped again when the block is parsed, so escape what
+       // would end that line or be consumed on the way back in:
+       (escape == INFO && (c < 0x20 || c == '&' || c == '\\')));
 
   if (needs_escaping) {
     if (escape == URL && cmark_isspace(c)) {
@@ -289,7 +293,7 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node,
       LIT(fencechar);
     }
     LIT(" ");
-    OUT(info, false, LITERAL);
+    OUT(info, false, INFO);
     CR();
     OUT(cmark_node_get_literal(node), false, LITERAL);
     CR();
