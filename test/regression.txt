@@ -429,3 +429,21 @@ definition.
 <li>l</li>
 </ul>
 ````````````````````````````````
+
+Line endings in a code span become spaces before the leading and
+trailing space are stripped, so a code span whose content is only spaces
+and line endings is left alone.
+```````````````````````````````` example
+`
+`
+.
+<p><code> </code></p>
+````````````````````````````````
+
+(Important: the first line of the next example ends with two spaces.)
+```````````````````````````````` example
+`  
+  `
+.
+<p><code>   </code></p>
+````````````````````````````````

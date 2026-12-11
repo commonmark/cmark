@@ -372,10 +372,10 @@ static void S_normalize_code(cmark_strbuf *s) {
       s->ptr[w++] = ' ';
       break;
     default:
+      if (s->ptr[r] != ' ') {
+        contains_nonspace = true;
+      }
       s->ptr[w++] = s->ptr[r];
-    }
-    if (s->ptr[r] != ' ') {
-      contains_nonspace = true;
     }
   }
 
