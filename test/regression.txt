@@ -429,3 +429,17 @@ definition.
 <li>l</li>
 </ul>
 ````````````````````````````````
+
+An inline HTML comment whose text ends with a hyphen is closed by
+the first `-->`.
+```````````````````````````````` example
+foo <!-- a ---> *b*
+
+foo <!-- a ---> *b* <!-- c -->
+
+foo <!------> bar
+.
+<p>foo <!-- a ---> <em>b</em></p>
+<p>foo <!-- a ---> <em>b</em> <!-- c --></p>
+<p>foo <!------> bar</p>
+````````````````````````````````

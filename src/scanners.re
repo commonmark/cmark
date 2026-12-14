@@ -61,7 +61,7 @@ unsigned char *ptr = (unsigned char *)c->data;
   opentag = tagname attribute* spacechar* [/]? [>];
   closetag = [/] tagname spacechar* [>];
 
-  htmlcomment = "--" ([^\x00-]+ | "-" [^\x00-] | "--" [^\x00>])* "-->";
+  htmlcomment = "--" ([^\x00-]+ | "-" [^\x00-] | "-"{2,} [^\x00>-])* "-"{2,} ">";
 
   processinginstruction = ([^?>\x00]+ | [?][^>\x00] | [>])+;
 
