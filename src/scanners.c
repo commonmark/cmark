@@ -5102,25 +5102,21 @@ bufsize_t _scan_html_comment(const unsigned char *p) {
   {
     unsigned char yych;
     static const unsigned char yybm[256] = {
-        0,   128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 0,   128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
-        128, 128, 128, 128};
+        0,  64, 64, 64, 64, 64, 64, 64, 64, 64,  64, 64, 64, 64, 64, 64, 64, 64,
+        64, 64, 64, 64, 64, 64, 64, 64, 64, 64,  64, 64, 64, 64, 64, 64, 64, 64,
+        64, 64, 64, 64, 64, 64, 64, 64, 64, 128, 64, 64, 64, 64, 64, 64, 64, 64,
+        64, 64, 64, 64, 64, 64, 64, 64, 64, 64,  64, 64, 64, 64, 64, 64, 64, 64,
+        64, 64, 64, 64, 64, 64, 64, 64, 64, 64,  64, 64, 64, 64, 64, 64, 64, 64,
+        64, 64, 64, 64, 64, 64, 64, 64, 64, 64,  64, 64, 64, 64, 64, 64, 64, 64,
+        64, 64, 64, 64, 64, 64, 64, 64, 64, 64,  64, 64, 64, 64, 64, 64, 64, 64,
+        64, 64, 64, 64, 64, 64, 64, 64, 64, 64,  64, 64, 64, 64, 64, 64, 64, 64,
+        64, 64, 64, 64, 64, 64, 64, 64, 64, 64,  64, 64, 64, 64, 64, 64, 64, 64,
+        64, 64, 64, 64, 64, 64, 64, 64, 64, 64,  64, 64, 64, 64, 64, 64, 64, 64,
+        64, 64, 64, 64, 64, 64, 64, 64, 64, 64,  64, 64, 64, 64, 64, 64, 64, 64,
+        64, 64, 64, 64, 64, 64, 64, 64, 64, 64,  64, 64, 64, 64, 64, 64, 64, 64,
+        64, 64, 64, 64, 64, 64, 64, 64, 64, 64,  64, 64, 64, 64, 64, 64, 64, 64,
+        64, 64, 64, 64, 64, 64, 64, 64, 64, 64,  64, 64, 64, 64, 64, 64, 64, 64,
+        64, 64, 64, 64};
     yych = *p;
     if (yych == '-')
       goto yy174;
@@ -5132,7 +5128,7 @@ bufsize_t _scan_html_comment(const unsigned char *p) {
       goto yy173;
   yy175:
     yych = *++p;
-    if (yybm[0 + yych] & 128)
+    if (yybm[0 + yych] & 64)
       goto yy175;
     if (yych >= 0x01)
       goto yy177;
@@ -5141,11 +5137,14 @@ bufsize_t _scan_html_comment(const unsigned char *p) {
     goto yy173;
   yy177:
     yych = *++p;
-    if (yybm[0 + yych] & 128)
+    if (yybm[0 + yych] & 64)
       goto yy175;
     if (yych <= 0x00)
       goto yy176;
+  yy178:
     yych = *++p;
+    if (yybm[0 + yych] & 128)
+      goto yy178;
     if (yych <= 0x00)
       goto yy176;
     if (yych != '>')
@@ -5185,34 +5184,34 @@ bufsize_t _scan_html_pi(const unsigned char *p) {
         128, 128, 128, 128};
     yych = *p;
     if (yybm[0 + yych] & 128)
-      goto yy180;
-    if (yych >= 0x01)
-      goto yy182;
-    ++p;
-  yy179: { return 0; }
-  yy180:
-    yych = *(marker = ++p);
-    if (yybm[0 + yych] & 128)
-      goto yy180;
+      goto yy181;
     if (yych >= 0x01)
       goto yy183;
-  yy181: { return (bufsize_t)(p - start); }
-  yy182:
-    yych = *++p;
-    if (yych <= 0x00)
-      goto yy179;
-    if (yych == '>')
-      goto yy179;
-    goto yy180;
+    ++p;
+  yy180: { return 0; }
+  yy181:
+    yych = *(marker = ++p);
+    if (yybm[0 + yych] & 128)
+      goto yy181;
+    if (yych >= 0x01)
+      goto yy184;
+  yy182: { return (bufsize_t)(p - start); }
   yy183:
     yych = *++p;
     if (yych <= 0x00)
-      goto yy184;
-    if (yych != '>')
       goto yy180;
-  yy184:
-    p = marker;
+    if (yych == '>')
+      goto yy180;
     goto yy181;
+  yy184:
+    yych = *++p;
+    if (yych <= 0x00)
+      goto yy185;
+    if (yych != '>')
+      goto yy181;
+  yy185:
+    p = marker;
+    goto yy182;
   }
 }
 
@@ -5245,22 +5244,22 @@ bufsize_t _scan_html_declaration(const unsigned char *p) {
         128, 128, 128, 128};
     yych = *p;
     if (yych <= '@')
-      goto yy186;
+      goto yy187;
     if (yych <= 'Z')
-      goto yy187;
+      goto yy188;
     if (yych <= '`')
-      goto yy186;
-    if (yych <= 'z')
       goto yy187;
-  yy186:
+    if (yych <= 'z')
+      goto yy188;
+  yy187:
     ++p;
     {
       return 0;
     }
-  yy187:
+  yy188:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy187;
+      goto yy188;
     {
       return (bufsize_t)(p - start);
     }
@@ -5296,53 +5295,53 @@ bufsize_t _scan_html_cdata(const unsigned char *p) {
         128, 128, 128, 128};
     yych = *p;
     if (yych == 'C')
-      goto yy190;
+      goto yy191;
     ++p;
-  yy189: { return 0; }
-  yy190:
+  yy190: { return 0; }
+  yy191:
     yyaccept = 0;
     yych = *(marker = ++p);
     if (yych != 'D')
-      goto yy189;
+      goto yy190;
     yych = *++p;
     if (yych == 'A')
-      goto yy192;
-  yy191:
+      goto yy193;
+  yy192:
     p = marker;
     if (yyaccept == 0)
-      goto yy189;
+      goto yy190;
     else
-      goto yy194;
-  yy192:
+      goto yy195;
+  yy193:
     yych = *++p;
     if (yych != 'T')
-      goto yy191;
+      goto yy192;
     yych = *++p;
     if (yych != 'A')
-      goto yy191;
+      goto yy192;
     yych = *++p;
     if (yych != '[')
-      goto yy191;
-  yy193:
+      goto yy192;
+  yy194:
     yyaccept = 1;
     yych = *(marker = ++p);
     if (yybm[0 + yych] & 128)
-      goto yy193;
+      goto yy194;
     if (yych >= 0x01)
-      goto yy195;
-  yy194: { return (bufsize_t)(p - start); }
-  yy195:
+      goto yy196;
+  yy195: { return (bufsize_t)(p - start); }
+  yy196:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy193;
+      goto yy194;
     if (yych <= 0x00)
-      goto yy191;
+      goto yy192;
     yych = *++p;
     if (yych <= 0x00)
-      goto yy191;
+      goto yy192;
     if (yych == '>')
-      goto yy191;
-    goto yy193;
+      goto yy192;
+    goto yy194;
   }
 }
 
@@ -5356,222 +5355,222 @@ bufsize_t _scan_html_block_start(const unsigned char *p) {
     unsigned char yych;
     yych = *p;
     if (yych == '<')
-      goto yy198;
+      goto yy199;
     ++p;
-  yy197: { return 0; }
-  yy198:
+  yy198: { return 0; }
+  yy199:
     yych = *(marker = ++p);
     switch (yych) {
     case '!':
-      goto yy199;
+      goto yy200;
     case '/':
-      goto yy201;
-    case '?':
       goto yy202;
+    case '?':
+      goto yy203;
     case 'A':
     case 'a':
-      goto yy203;
+      goto yy204;
     case 'B':
     case 'b':
-      goto yy204;
+      goto yy205;
     case 'C':
     case 'c':
-      goto yy205;
+      goto yy206;
     case 'D':
     case 'd':
-      goto yy206;
+      goto yy207;
     case 'F':
     case 'f':
-      goto yy207;
+      goto yy208;
     case 'H':
     case 'h':
-      goto yy208;
+      goto yy209;
     case 'I':
     case 'i':
-      goto yy209;
+      goto yy210;
     case 'L':
     case 'l':
-      goto yy210;
+      goto yy211;
     case 'M':
     case 'm':
-      goto yy211;
+      goto yy212;
     case 'N':
     case 'n':
-      goto yy212;
+      goto yy213;
     case 'O':
     case 'o':
-      goto yy213;
+      goto yy214;
     case 'P':
     case 'p':
-      goto yy214;
+      goto yy215;
     case 'S':
     case 's':
-      goto yy215;
+      goto yy216;
     case 'T':
     case 't':
-      goto yy216;
+      goto yy217;
     case 'U':
     case 'u':
-      goto yy217;
+      goto yy218;
     default:
-      goto yy197;
+      goto yy198;
     }
-  yy199:
+  yy200:
     yych = *++p;
     if (yych <= 'Z') {
       if (yych == '-')
-        goto yy218;
-      if (yych >= 'A')
         goto yy219;
+      if (yych >= 'A')
+        goto yy220;
     } else {
       if (yych <= '[')
-        goto yy220;
+        goto yy221;
       if (yych <= '`')
-        goto yy200;
+        goto yy201;
       if (yych <= 'z')
-        goto yy219;
+        goto yy220;
     }
-  yy200:
-    p = marker;
-    goto yy197;
   yy201:
+    p = marker;
+    goto yy198;
+  yy202:
     yych = *++p;
     switch (yych) {
     case 'A':
     case 'a':
-      goto yy203;
+      goto yy204;
     case 'B':
     case 'b':
-      goto yy204;
+      goto yy205;
     case 'C':
     case 'c':
-      goto yy205;
+      goto yy206;
     case 'D':
     case 'd':
-      goto yy206;
+      goto yy207;
     case 'F':
     case 'f':
-      goto yy207;
+      goto yy208;
     case 'H':
     case 'h':
-      goto yy208;
+      goto yy209;
     case 'I':
     case 'i':
-      goto yy209;
+      goto yy210;
     case 'L':
     case 'l':
-      goto yy210;
+      goto yy211;
     case 'M':
     case 'm':
-      goto yy211;
+      goto yy212;
     case 'N':
     case 'n':
-      goto yy212;
+      goto yy213;
     case 'O':
     case 'o':
-      goto yy213;
+      goto yy214;
     case 'P':
     case 'p':
-      goto yy221;
+      goto yy222;
     case 'S':
     case 's':
-      goto yy222;
+      goto yy223;
     case 'T':
     case 't':
-      goto yy223;
+      goto yy224;
     case 'U':
     case 'u':
-      goto yy217;
+      goto yy218;
     default:
-      goto yy200;
+      goto yy201;
     }
-  yy202:
+  yy203:
     ++p;
     {
       return 3;
     }
-  yy203:
+  yy204:
     yych = *++p;
     if (yych <= 'S') {
       if (yych <= 'D') {
         if (yych <= 'C')
-          goto yy200;
-        goto yy224;
+          goto yy201;
+        goto yy225;
       } else {
         if (yych <= 'Q')
-          goto yy200;
+          goto yy201;
         if (yych <= 'R')
-          goto yy225;
-        goto yy226;
+          goto yy226;
+        goto yy227;
       }
     } else {
       if (yych <= 'q') {
         if (yych == 'd')
-          goto yy224;
-        goto yy200;
+          goto yy225;
+        goto yy201;
       } else {
         if (yych <= 'r')
-          goto yy225;
-        if (yych <= 's')
           goto yy226;
-        goto yy200;
-      }
-    }
-  yy204:
-    yych = *++p;
-    if (yych <= 'O') {
-      if (yych <= 'K') {
-        if (yych == 'A')
+        if (yych <= 's')
           goto yy227;
-        goto yy200;
-      } else {
-        if (yych <= 'L')
-          goto yy228;
-        if (yych <= 'N')
-          goto yy200;
-        goto yy229;
-      }
-    } else {
-      if (yych <= 'k') {
-        if (yych == 'a')
-          goto yy227;
-        goto yy200;
-      } else {
-        if (yych <= 'l')
-          goto yy228;
-        if (yych == 'o')
-          goto yy229;
-        goto yy200;
+        goto yy201;
       }
     }
   yy205:
     yych = *++p;
     if (yych <= 'O') {
+      if (yych <= 'K') {
+        if (yych == 'A')
+          goto yy228;
+        goto yy201;
+      } else {
+        if (yych <= 'L')
+          goto yy229;
+        if (yych <= 'N')
+          goto yy201;
+        goto yy230;
+      }
+    } else {
+      if (yych <= 'k') {
+        if (yych == 'a')
+          goto yy228;
+        goto yy201;
+      } else {
+        if (yych <= 'l')
+          goto yy229;
+        if (yych == 'o')
+          goto yy230;
+        goto yy201;
+      }
+    }
+  yy206:
+    yych = *++p;
+    if (yych <= 'O') {
       if (yych <= 'D') {
         if (yych == 'A')
-          goto yy230;
-        goto yy200;
+          goto yy231;
+        goto yy201;
       } else {
         if (yych <= 'E')
-          goto yy231;
+          goto yy232;
         if (yych <= 'N')
-          goto yy200;
-        goto yy232;
+          goto yy201;
+        goto yy233;
       }
     } else {
       if (yych <= 'd') {
         if (yych == 'a')
-          goto yy230;
-        goto yy200;
+          goto yy231;
+        goto yy201;
       } else {
         if (yych <= 'e')
-          goto yy231;
-        if (yych == 'o')
           goto yy232;
-        goto yy200;
+        if (yych == 'o')
+          goto yy233;
+        goto yy201;
       }
     }
-  yy206:
+  yy207:
     yych = *++p;
     switch (yych) {
     case 'D':
@@ -5580,1557 +5579,1557 @@ bufsize_t _scan_html_block_start(const unsigned char *p) {
     case 'd':
     case 'l':
     case 't':
-      goto yy233;
+      goto yy234;
     case 'E':
     case 'e':
-      goto yy234;
+      goto yy235;
     case 'I':
     case 'i':
-      goto yy235;
+      goto yy236;
     default:
-      goto yy200;
+      goto yy201;
     }
-  yy207:
+  yy208:
     yych = *++p;
     if (yych <= 'R') {
       if (yych <= 'N') {
         if (yych == 'I')
-          goto yy236;
-        goto yy200;
+          goto yy237;
+        goto yy201;
       } else {
         if (yych <= 'O')
-          goto yy237;
+          goto yy238;
         if (yych <= 'Q')
-          goto yy200;
-        goto yy238;
+          goto yy201;
+        goto yy239;
       }
     } else {
       if (yych <= 'n') {
         if (yych == 'i')
-          goto yy236;
-        goto yy200;
+          goto yy237;
+        goto yy201;
       } else {
         if (yych <= 'o')
-          goto yy237;
-        if (yych == 'r')
           goto yy238;
-        goto yy200;
-      }
-    }
-  yy208:
-    yych = *++p;
-    if (yych <= 'S') {
-      if (yych <= 'D') {
-        if (yych <= '0')
-          goto yy200;
-        if (yych <= '6')
-          goto yy233;
-        goto yy200;
-      } else {
-        if (yych <= 'E')
+        if (yych == 'r')
           goto yy239;
-        if (yych == 'R')
-          goto yy233;
-        goto yy200;
-      }
-    } else {
-      if (yych <= 'q') {
-        if (yych <= 'T')
-          goto yy240;
-        if (yych == 'e')
-          goto yy239;
-        goto yy200;
-      } else {
-        if (yych <= 'r')
-          goto yy233;
-        if (yych == 't')
-          goto yy240;
-        goto yy200;
+        goto yy201;
       }
     }
   yy209:
     yych = *++p;
-    if (yych == 'F')
-      goto yy241;
-    if (yych == 'f')
-      goto yy241;
-    goto yy200;
+    if (yych <= 'S') {
+      if (yych <= 'D') {
+        if (yych <= '0')
+          goto yy201;
+        if (yych <= '6')
+          goto yy234;
+        goto yy201;
+      } else {
+        if (yych <= 'E')
+          goto yy240;
+        if (yych == 'R')
+          goto yy234;
+        goto yy201;
+      }
+    } else {
+      if (yych <= 'q') {
+        if (yych <= 'T')
+          goto yy241;
+        if (yych == 'e')
+          goto yy240;
+        goto yy201;
+      } else {
+        if (yych <= 'r')
+          goto yy234;
+        if (yych == 't')
+          goto yy241;
+        goto yy201;
+      }
+    }
   yy210:
+    yych = *++p;
+    if (yych == 'F')
+      goto yy242;
+    if (yych == 'f')
+      goto yy242;
+    goto yy201;
+  yy211:
     yych = *++p;
     if (yych <= 'I') {
       if (yych == 'E')
-        goto yy242;
+        goto yy243;
       if (yych <= 'H')
-        goto yy200;
-      goto yy243;
+        goto yy201;
+      goto yy244;
     } else {
       if (yych <= 'e') {
         if (yych <= 'd')
-          goto yy200;
-        goto yy242;
+          goto yy201;
+        goto yy243;
       } else {
         if (yych == 'i')
-          goto yy243;
-        goto yy200;
-      }
-    }
-  yy211:
-    yych = *++p;
-    if (yych <= 'E') {
-      if (yych == 'A')
-        goto yy244;
-      if (yych <= 'D')
-        goto yy200;
-      goto yy245;
-    } else {
-      if (yych <= 'a') {
-        if (yych <= '`')
-          goto yy200;
-        goto yy244;
-      } else {
-        if (yych == 'e')
-          goto yy245;
-        goto yy200;
+          goto yy244;
+        goto yy201;
       }
     }
   yy212:
     yych = *++p;
-    if (yych <= 'O') {
+    if (yych <= 'E') {
       if (yych == 'A')
-        goto yy246;
-      if (yych <= 'N')
-        goto yy200;
-      goto yy247;
+        goto yy245;
+      if (yych <= 'D')
+        goto yy201;
+      goto yy246;
     } else {
       if (yych <= 'a') {
         if (yych <= '`')
-          goto yy200;
-        goto yy246;
+          goto yy201;
+        goto yy245;
       } else {
-        if (yych == 'o')
-          goto yy247;
-        goto yy200;
+        if (yych == 'e')
+          goto yy246;
+        goto yy201;
       }
     }
   yy213:
     yych = *++p;
-    if (yych <= 'P') {
-      if (yych == 'L')
-        goto yy233;
-      if (yych <= 'O')
-        goto yy200;
+    if (yych <= 'O') {
+      if (yych == 'A')
+        goto yy247;
+      if (yych <= 'N')
+        goto yy201;
       goto yy248;
     } else {
-      if (yych <= 'l') {
-        if (yych <= 'k')
-          goto yy200;
-        goto yy233;
+      if (yych <= 'a') {
+        if (yych <= '`')
+          goto yy201;
+        goto yy247;
       } else {
-        if (yych == 'p')
+        if (yych == 'o')
           goto yy248;
-        goto yy200;
+        goto yy201;
       }
     }
   yy214:
     yych = *++p;
-    if (yych <= '>') {
-      if (yych <= ' ') {
-        if (yych <= 0x08)
-          goto yy200;
-        if (yych <= '\r')
-          goto yy249;
-        if (yych <= 0x1F)
-          goto yy200;
-        goto yy249;
-      } else {
-        if (yych == '/')
-          goto yy250;
-        if (yych <= '=')
-          goto yy200;
-        goto yy249;
-      }
+    if (yych <= 'P') {
+      if (yych == 'L')
+        goto yy234;
+      if (yych <= 'O')
+        goto yy201;
+      goto yy249;
     } else {
-      if (yych <= 'R') {
-        if (yych == 'A')
-          goto yy251;
-        if (yych <= 'Q')
-          goto yy200;
-        goto yy252;
+      if (yych <= 'l') {
+        if (yych <= 'k')
+          goto yy201;
+        goto yy234;
       } else {
-        if (yych <= 'a') {
-          if (yych <= '`')
-            goto yy200;
-          goto yy251;
-        } else {
-          if (yych == 'r')
-            goto yy252;
-          goto yy200;
-        }
+        if (yych == 'p')
+          goto yy249;
+        goto yy201;
       }
     }
   yy215:
     yych = *++p;
-    if (yych <= 'U') {
-      if (yych <= 'D') {
-        if (yych == 'C')
-          goto yy253;
-        goto yy200;
+    if (yych <= '>') {
+      if (yych <= ' ') {
+        if (yych <= 0x08)
+          goto yy201;
+        if (yych <= '\r')
+          goto yy250;
+        if (yych <= 0x1F)
+          goto yy201;
+        goto yy250;
       } else {
-        if (yych <= 'E')
-          goto yy254;
-        if (yych <= 'S')
-          goto yy200;
-        if (yych <= 'T')
-          goto yy255;
-        goto yy256;
+        if (yych == '/')
+          goto yy251;
+        if (yych <= '=')
+          goto yy201;
+        goto yy250;
       }
     } else {
-      if (yych <= 'e') {
-        if (yych == 'c')
-          goto yy253;
-        if (yych <= 'd')
-          goto yy200;
-        goto yy254;
+      if (yych <= 'R') {
+        if (yych == 'A')
+          goto yy252;
+        if (yych <= 'Q')
+          goto yy201;
+        goto yy253;
       } else {
-        if (yych <= 's')
-          goto yy200;
-        if (yych <= 't')
-          goto yy255;
-        if (yych <= 'u')
-          goto yy256;
-        goto yy200;
+        if (yych <= 'a') {
+          if (yych <= '`')
+            goto yy201;
+          goto yy252;
+        } else {
+          if (yych == 'r')
+            goto yy253;
+          goto yy201;
+        }
       }
     }
   yy216:
     yych = *++p;
-    switch (yych) {
-    case 'A':
-    case 'a':
-      goto yy257;
-    case 'B':
-    case 'b':
-      goto yy258;
-    case 'D':
-    case 'd':
-      goto yy233;
-    case 'E':
-    case 'e':
-      goto yy259;
-    case 'F':
-    case 'f':
-      goto yy260;
-    case 'H':
-    case 'h':
-      goto yy261;
-    case 'I':
-    case 'i':
-      goto yy262;
-    case 'R':
-    case 'r':
-      goto yy263;
-    default:
-      goto yy200;
+    if (yych <= 'U') {
+      if (yych <= 'D') {
+        if (yych == 'C')
+          goto yy254;
+        goto yy201;
+      } else {
+        if (yych <= 'E')
+          goto yy255;
+        if (yych <= 'S')
+          goto yy201;
+        if (yych <= 'T')
+          goto yy256;
+        goto yy257;
+      }
+    } else {
+      if (yych <= 'e') {
+        if (yych == 'c')
+          goto yy254;
+        if (yych <= 'd')
+          goto yy201;
+        goto yy255;
+      } else {
+        if (yych <= 's')
+          goto yy201;
+        if (yych <= 't')
+          goto yy256;
+        if (yych <= 'u')
+          goto yy257;
+        goto yy201;
+      }
     }
   yy217:
     yych = *++p;
-    if (yych == 'L')
-      goto yy233;
-    if (yych == 'l')
-      goto yy233;
-    goto yy200;
+    switch (yych) {
+    case 'A':
+    case 'a':
+      goto yy258;
+    case 'B':
+    case 'b':
+      goto yy259;
+    case 'D':
+    case 'd':
+      goto yy234;
+    case 'E':
+    case 'e':
+      goto yy260;
+    case 'F':
+    case 'f':
+      goto yy261;
+    case 'H':
+    case 'h':
+      goto yy262;
+    case 'I':
+    case 'i':
+      goto yy263;
+    case 'R':
+    case 'r':
+      goto yy264;
+    default:
+      goto yy201;
+    }
   yy218:
     yych = *++p;
-    if (yych == '-')
-      goto yy264;
-    goto yy200;
+    if (yych == 'L')
+      goto yy234;
+    if (yych == 'l')
+      goto yy234;
+    goto yy201;
   yy219:
+    yych = *++p;
+    if (yych == '-')
+      goto yy265;
+    goto yy201;
+  yy220:
     ++p;
     {
       return 4;
     }
-  yy220:
+  yy221:
     yych = *++p;
     if (yych == 'C')
-      goto yy265;
-    goto yy200;
-  yy221:
+      goto yy266;
+    goto yy201;
+  yy222:
     yych = *++p;
     if (yych <= '/') {
       if (yych <= 0x1F) {
         if (yych <= 0x08)
-          goto yy200;
+          goto yy201;
         if (yych <= '\r')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= ' ')
-          goto yy249;
+          goto yy250;
         if (yych <= '.')
-          goto yy200;
-        goto yy250;
+          goto yy201;
+        goto yy251;
       }
     } else {
       if (yych <= '@') {
         if (yych == '>')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= 'A')
-          goto yy251;
+          goto yy252;
         if (yych == 'a')
-          goto yy251;
-        goto yy200;
-      }
-    }
-  yy222:
-    yych = *++p;
-    if (yych <= 'U') {
-      if (yych == 'E')
-        goto yy254;
-      if (yych <= 'T')
-        goto yy200;
-      goto yy256;
-    } else {
-      if (yych <= 'e') {
-        if (yych <= 'd')
-          goto yy200;
-        goto yy254;
-      } else {
-        if (yych == 'u')
-          goto yy256;
-        goto yy200;
+          goto yy252;
+        goto yy201;
       }
     }
   yy223:
     yych = *++p;
-    switch (yych) {
-    case 'A':
-    case 'a':
+    if (yych <= 'U') {
+      if (yych == 'E')
+        goto yy255;
+      if (yych <= 'T')
+        goto yy201;
       goto yy257;
-    case 'B':
-    case 'b':
-      goto yy258;
-    case 'D':
-    case 'd':
-      goto yy233;
-    case 'F':
-    case 'f':
-      goto yy260;
-    case 'H':
-    case 'h':
-      goto yy261;
-    case 'I':
-    case 'i':
-      goto yy262;
-    case 'R':
-    case 'r':
-      goto yy263;
-    default:
-      goto yy200;
+    } else {
+      if (yych <= 'e') {
+        if (yych <= 'd')
+          goto yy201;
+        goto yy255;
+      } else {
+        if (yych == 'u')
+          goto yy257;
+        goto yy201;
+      }
     }
   yy224:
     yych = *++p;
-    if (yych == 'D')
-      goto yy266;
-    if (yych == 'd')
-      goto yy266;
-    goto yy200;
+    switch (yych) {
+    case 'A':
+    case 'a':
+      goto yy258;
+    case 'B':
+    case 'b':
+      goto yy259;
+    case 'D':
+    case 'd':
+      goto yy234;
+    case 'F':
+    case 'f':
+      goto yy261;
+    case 'H':
+    case 'h':
+      goto yy262;
+    case 'I':
+    case 'i':
+      goto yy263;
+    case 'R':
+    case 'r':
+      goto yy264;
+    default:
+      goto yy201;
+    }
   yy225:
     yych = *++p;
-    if (yych == 'T')
+    if (yych == 'D')
       goto yy267;
-    if (yych == 't')
+    if (yych == 'd')
       goto yy267;
-    goto yy200;
+    goto yy201;
   yy226:
     yych = *++p;
-    if (yych == 'I')
+    if (yych == 'T')
       goto yy268;
-    if (yych == 'i')
+    if (yych == 't')
       goto yy268;
-    goto yy200;
+    goto yy201;
   yy227:
     yych = *++p;
-    if (yych == 'S')
+    if (yych == 'I')
       goto yy269;
-    if (yych == 's')
+    if (yych == 'i')
       goto yy269;
-    goto yy200;
+    goto yy201;
   yy228:
     yych = *++p;
-    if (yych == 'O')
+    if (yych == 'S')
       goto yy270;
-    if (yych == 'o')
+    if (yych == 's')
       goto yy270;
-    goto yy200;
+    goto yy201;
   yy229:
     yych = *++p;
-    if (yych == 'D')
+    if (yych == 'O')
       goto yy271;
-    if (yych == 'd')
+    if (yych == 'o')
       goto yy271;
-    goto yy200;
+    goto yy201;
   yy230:
     yych = *++p;
-    if (yych == 'P')
+    if (yych == 'D')
       goto yy272;
-    if (yych == 'p')
+    if (yych == 'd')
       goto yy272;
-    goto yy200;
+    goto yy201;
   yy231:
     yych = *++p;
-    if (yych == 'N')
+    if (yych == 'P')
       goto yy273;
-    if (yych == 'n')
+    if (yych == 'p')
       goto yy273;
-    goto yy200;
+    goto yy201;
   yy232:
     yych = *++p;
-    if (yych == 'L')
+    if (yych == 'N')
       goto yy274;
-    if (yych == 'l')
+    if (yych == 'n')
       goto yy274;
-    goto yy200;
+    goto yy201;
   yy233:
+    yych = *++p;
+    if (yych == 'L')
+      goto yy275;
+    if (yych == 'l')
+      goto yy275;
+    goto yy201;
+  yy234:
     yych = *++p;
     if (yych <= ' ') {
       if (yych <= 0x08)
-        goto yy200;
+        goto yy201;
       if (yych <= '\r')
-        goto yy249;
+        goto yy250;
       if (yych <= 0x1F)
-        goto yy200;
-      goto yy249;
+        goto yy201;
+      goto yy250;
     } else {
       if (yych <= '/') {
         if (yych <= '.')
-          goto yy200;
-        goto yy250;
+          goto yy201;
+        goto yy251;
       } else {
         if (yych == '>')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       }
     }
-  yy234:
+  yy235:
     yych = *++p;
     if (yych == 'T')
-      goto yy275;
+      goto yy276;
     if (yych == 't')
-      goto yy275;
-    goto yy200;
-  yy235:
+      goto yy276;
+    goto yy201;
+  yy236:
     yych = *++p;
     if (yych <= 'V') {
       if (yych <= 'Q') {
         if (yych == 'A')
-          goto yy276;
-        goto yy200;
+          goto yy277;
+        goto yy201;
       } else {
         if (yych <= 'R')
-          goto yy233;
+          goto yy234;
         if (yych <= 'U')
-          goto yy200;
-        goto yy233;
+          goto yy201;
+        goto yy234;
       }
     } else {
       if (yych <= 'q') {
         if (yych == 'a')
-          goto yy276;
-        goto yy200;
+          goto yy277;
+        goto yy201;
       } else {
         if (yych <= 'r')
-          goto yy233;
+          goto yy234;
         if (yych == 'v')
-          goto yy233;
-        goto yy200;
-      }
-    }
-  yy236:
-    yych = *++p;
-    if (yych <= 'G') {
-      if (yych == 'E')
-        goto yy277;
-      if (yych <= 'F')
-        goto yy200;
-      goto yy278;
-    } else {
-      if (yych <= 'e') {
-        if (yych <= 'd')
-          goto yy200;
-        goto yy277;
-      } else {
-        if (yych == 'g')
-          goto yy278;
-        goto yy200;
+          goto yy234;
+        goto yy201;
       }
     }
   yy237:
     yych = *++p;
-    if (yych <= 'R') {
-      if (yych == 'O')
-        goto yy273;
-      if (yych <= 'Q')
-        goto yy200;
+    if (yych <= 'G') {
+      if (yych == 'E')
+        goto yy278;
+      if (yych <= 'F')
+        goto yy201;
       goto yy279;
     } else {
-      if (yych <= 'o') {
-        if (yych <= 'n')
-          goto yy200;
-        goto yy273;
+      if (yych <= 'e') {
+        if (yych <= 'd')
+          goto yy201;
+        goto yy278;
       } else {
-        if (yych == 'r')
+        if (yych == 'g')
           goto yy279;
-        goto yy200;
+        goto yy201;
       }
     }
   yy238:
     yych = *++p;
-    if (yych == 'A')
+    if (yych <= 'R') {
+      if (yych == 'O')
+        goto yy274;
+      if (yych <= 'Q')
+        goto yy201;
       goto yy280;
-    if (yych == 'a')
-      goto yy280;
-    goto yy200;
+    } else {
+      if (yych <= 'o') {
+        if (yych <= 'n')
+          goto yy201;
+        goto yy274;
+      } else {
+        if (yych == 'r')
+          goto yy280;
+        goto yy201;
+      }
+    }
   yy239:
     yych = *++p;
     if (yych == 'A')
       goto yy281;
     if (yych == 'a')
       goto yy281;
-    goto yy200;
+    goto yy201;
   yy240:
     yych = *++p;
-    if (yych == 'M')
-      goto yy217;
-    if (yych == 'm')
-      goto yy217;
-    goto yy200;
+    if (yych == 'A')
+      goto yy282;
+    if (yych == 'a')
+      goto yy282;
+    goto yy201;
   yy241:
     yych = *++p;
-    if (yych == 'R')
-      goto yy282;
-    if (yych == 'r')
-      goto yy282;
-    goto yy200;
+    if (yych == 'M')
+      goto yy218;
+    if (yych == 'm')
+      goto yy218;
+    goto yy201;
   yy242:
     yych = *++p;
-    if (yych == 'G')
+    if (yych == 'R')
       goto yy283;
-    if (yych == 'g')
+    if (yych == 'r')
       goto yy283;
-    goto yy200;
+    goto yy201;
   yy243:
+    yych = *++p;
+    if (yych == 'G')
+      goto yy284;
+    if (yych == 'g')
+      goto yy284;
+    goto yy201;
+  yy244:
     yych = *++p;
     if (yych <= '/') {
       if (yych <= 0x1F) {
         if (yych <= 0x08)
-          goto yy200;
+          goto yy201;
         if (yych <= '\r')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= ' ')
-          goto yy249;
+          goto yy250;
         if (yych <= '.')
-          goto yy200;
-        goto yy250;
+          goto yy201;
+        goto yy251;
       }
     } else {
       if (yych <= 'M') {
         if (yych == '>')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= 'N')
-          goto yy284;
+          goto yy285;
         if (yych == 'n')
-          goto yy284;
-        goto yy200;
+          goto yy285;
+        goto yy201;
       }
     }
-  yy244:
-    yych = *++p;
-    if (yych == 'I')
-      goto yy285;
-    if (yych == 'i')
-      goto yy285;
-    goto yy200;
   yy245:
     yych = *++p;
-    if (yych == 'N')
+    if (yych == 'I')
       goto yy286;
-    if (yych == 'n')
+    if (yych == 'i')
       goto yy286;
-    goto yy200;
+    goto yy201;
   yy246:
     yych = *++p;
-    if (yych == 'V')
-      goto yy233;
-    if (yych == 'v')
-      goto yy233;
-    goto yy200;
+    if (yych == 'N')
+      goto yy287;
+    if (yych == 'n')
+      goto yy287;
+    goto yy201;
   yy247:
     yych = *++p;
-    if (yych == 'F')
-      goto yy287;
-    if (yych == 'f')
-      goto yy287;
-    goto yy200;
+    if (yych == 'V')
+      goto yy234;
+    if (yych == 'v')
+      goto yy234;
+    goto yy201;
   yy248:
     yych = *++p;
-    if (yych == 'T')
+    if (yych == 'F')
       goto yy288;
-    if (yych == 't')
+    if (yych == 'f')
       goto yy288;
-    goto yy200;
+    goto yy201;
   yy249:
+    yych = *++p;
+    if (yych == 'T')
+      goto yy289;
+    if (yych == 't')
+      goto yy289;
+    goto yy201;
+  yy250:
     ++p;
     {
       return 6;
     }
-  yy250:
-    yych = *++p;
-    if (yych == '>')
-      goto yy249;
-    goto yy200;
   yy251:
     yych = *++p;
-    if (yych == 'R')
-      goto yy289;
-    if (yych == 'r')
-      goto yy289;
-    goto yy200;
+    if (yych == '>')
+      goto yy250;
+    goto yy201;
   yy252:
     yych = *++p;
-    if (yych == 'E')
+    if (yych == 'R')
       goto yy290;
-    if (yych == 'e')
+    if (yych == 'r')
       goto yy290;
-    goto yy200;
+    goto yy201;
   yy253:
     yych = *++p;
-    if (yych == 'R')
+    if (yych == 'E')
       goto yy291;
-    if (yych == 'r')
+    if (yych == 'e')
       goto yy291;
-    goto yy200;
+    goto yy201;
   yy254:
+    yych = *++p;
+    if (yych == 'R')
+      goto yy292;
+    if (yych == 'r')
+      goto yy292;
+    goto yy201;
+  yy255:
     yych = *++p;
     if (yych <= 'C') {
       if (yych == 'A')
-        goto yy292;
+        goto yy293;
       if (yych <= 'B')
-        goto yy200;
-      goto yy272;
+        goto yy201;
+      goto yy273;
     } else {
       if (yych <= 'a') {
         if (yych <= '`')
-          goto yy200;
-        goto yy292;
+          goto yy201;
+        goto yy293;
       } else {
         if (yych == 'c')
-          goto yy272;
-        goto yy200;
+          goto yy273;
+        goto yy201;
       }
     }
-  yy255:
-    yych = *++p;
-    if (yych == 'Y')
-      goto yy293;
-    if (yych == 'y')
-      goto yy293;
-    goto yy200;
   yy256:
     yych = *++p;
-    if (yych == 'M')
+    if (yych == 'Y')
       goto yy294;
-    if (yych == 'm')
+    if (yych == 'y')
       goto yy294;
-    goto yy200;
+    goto yy201;
   yy257:
     yych = *++p;
-    if (yych == 'B')
+    if (yych == 'M')
       goto yy295;
-    if (yych == 'b')
+    if (yych == 'm')
       goto yy295;
-    goto yy200;
+    goto yy201;
   yy258:
     yych = *++p;
-    if (yych == 'O')
-      goto yy229;
-    if (yych == 'o')
-      goto yy229;
-    goto yy200;
+    if (yych == 'B')
+      goto yy296;
+    if (yych == 'b')
+      goto yy296;
+    goto yy201;
   yy259:
     yych = *++p;
-    if (yych == 'X')
-      goto yy296;
-    if (yych == 'x')
-      goto yy296;
-    goto yy200;
+    if (yych == 'O')
+      goto yy230;
+    if (yych == 'o')
+      goto yy230;
+    goto yy201;
   yy260:
     yych = *++p;
-    if (yych == 'O')
+    if (yych == 'X')
       goto yy297;
-    if (yych == 'o')
+    if (yych == 'x')
       goto yy297;
-    goto yy200;
+    goto yy201;
   yy261:
+    yych = *++p;
+    if (yych == 'O')
+      goto yy298;
+    if (yych == 'o')
+      goto yy298;
+    goto yy201;
+  yy262:
     yych = *++p;
     if (yych <= '/') {
       if (yych <= 0x1F) {
         if (yych <= 0x08)
-          goto yy200;
+          goto yy201;
         if (yych <= '\r')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= ' ')
-          goto yy249;
+          goto yy250;
         if (yych <= '.')
-          goto yy200;
-        goto yy250;
+          goto yy201;
+        goto yy251;
       }
     } else {
       if (yych <= 'D') {
         if (yych == '>')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= 'E')
-          goto yy298;
+          goto yy299;
         if (yych == 'e')
-          goto yy298;
-        goto yy200;
+          goto yy299;
+        goto yy201;
       }
     }
-  yy262:
+  yy263:
     yych = *++p;
     if (yych == 'T')
-      goto yy295;
+      goto yy296;
     if (yych == 't')
-      goto yy295;
-    goto yy200;
-  yy263:
+      goto yy296;
+    goto yy201;
+  yy264:
     yych = *++p;
     if (yych <= '/') {
       if (yych <= 0x1F) {
         if (yych <= 0x08)
-          goto yy200;
+          goto yy201;
         if (yych <= '\r')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= ' ')
-          goto yy249;
+          goto yy250;
         if (yych <= '.')
-          goto yy200;
-        goto yy250;
+          goto yy201;
+        goto yy251;
       }
     } else {
       if (yych <= '@') {
         if (yych == '>')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= 'A')
-          goto yy299;
+          goto yy300;
         if (yych == 'a')
-          goto yy299;
-        goto yy200;
+          goto yy300;
+        goto yy201;
       }
     }
-  yy264:
+  yy265:
     ++p;
     {
       return 2;
     }
-  yy265:
-    yych = *++p;
-    if (yych == 'D')
-      goto yy300;
-    goto yy200;
   yy266:
     yych = *++p;
-    if (yych == 'R')
+    if (yych == 'D')
       goto yy301;
-    if (yych == 'r')
-      goto yy301;
-    goto yy200;
+    goto yy201;
   yy267:
     yych = *++p;
-    if (yych == 'I')
+    if (yych == 'R')
       goto yy302;
-    if (yych == 'i')
+    if (yych == 'r')
       goto yy302;
-    goto yy200;
+    goto yy201;
   yy268:
     yych = *++p;
-    if (yych == 'D')
+    if (yych == 'I')
       goto yy303;
-    if (yych == 'd')
+    if (yych == 'i')
       goto yy303;
-    goto yy200;
+    goto yy201;
   yy269:
     yych = *++p;
-    if (yych == 'E')
+    if (yych == 'D')
       goto yy304;
-    if (yych == 'e')
+    if (yych == 'd')
       goto yy304;
-    goto yy200;
+    goto yy201;
   yy270:
     yych = *++p;
-    if (yych == 'C')
+    if (yych == 'E')
       goto yy305;
-    if (yych == 'c')
+    if (yych == 'e')
       goto yy305;
-    goto yy200;
+    goto yy201;
   yy271:
     yych = *++p;
-    if (yych == 'Y')
-      goto yy233;
-    if (yych == 'y')
-      goto yy233;
-    goto yy200;
+    if (yych == 'C')
+      goto yy306;
+    if (yych == 'c')
+      goto yy306;
+    goto yy201;
   yy272:
     yych = *++p;
-    if (yych == 'T')
-      goto yy306;
-    if (yych == 't')
-      goto yy306;
-    goto yy200;
+    if (yych == 'Y')
+      goto yy234;
+    if (yych == 'y')
+      goto yy234;
+    goto yy201;
   yy273:
     yych = *++p;
     if (yych == 'T')
       goto yy307;
     if (yych == 't')
       goto yy307;
-    goto yy200;
+    goto yy201;
   yy274:
+    yych = *++p;
+    if (yych == 'T')
+      goto yy308;
+    if (yych == 't')
+      goto yy308;
+    goto yy201;
+  yy275:
     yych = *++p;
     if (yych <= '/') {
       if (yych <= 0x1F) {
         if (yych <= 0x08)
-          goto yy200;
+          goto yy201;
         if (yych <= '\r')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= ' ')
-          goto yy249;
+          goto yy250;
         if (yych <= '.')
-          goto yy200;
-        goto yy250;
+          goto yy201;
+        goto yy251;
       }
     } else {
       if (yych <= 'F') {
         if (yych == '>')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= 'G')
-          goto yy308;
+          goto yy309;
         if (yych == 'g')
-          goto yy308;
-        goto yy200;
+          goto yy309;
+        goto yy201;
       }
     }
-  yy275:
-    yych = *++p;
-    if (yych == 'A')
-      goto yy309;
-    if (yych == 'a')
-      goto yy309;
-    goto yy200;
   yy276:
     yych = *++p;
-    if (yych == 'L')
+    if (yych == 'A')
       goto yy310;
-    if (yych == 'l')
+    if (yych == 'a')
       goto yy310;
-    goto yy200;
+    goto yy201;
   yy277:
     yych = *++p;
     if (yych == 'L')
       goto yy311;
     if (yych == 'l')
       goto yy311;
-    goto yy200;
+    goto yy201;
   yy278:
+    yych = *++p;
+    if (yych == 'L')
+      goto yy312;
+    if (yych == 'l')
+      goto yy312;
+    goto yy201;
+  yy279:
     yych = *++p;
     if (yych <= 'U') {
       if (yych == 'C')
-        goto yy312;
+        goto yy313;
       if (yych <= 'T')
-        goto yy200;
-      goto yy313;
+        goto yy201;
+      goto yy314;
     } else {
       if (yych <= 'c') {
         if (yych <= 'b')
-          goto yy200;
-        goto yy312;
+          goto yy201;
+        goto yy313;
       } else {
         if (yych == 'u')
-          goto yy313;
-        goto yy200;
+          goto yy314;
+        goto yy201;
       }
     }
-  yy279:
-    yych = *++p;
-    if (yych == 'M')
-      goto yy233;
-    if (yych == 'm')
-      goto yy233;
-    goto yy200;
   yy280:
     yych = *++p;
     if (yych == 'M')
-      goto yy314;
+      goto yy234;
     if (yych == 'm')
-      goto yy314;
-    goto yy200;
+      goto yy234;
+    goto yy201;
   yy281:
     yych = *++p;
-    if (yych == 'D')
+    if (yych == 'M')
       goto yy315;
-    if (yych == 'd')
+    if (yych == 'm')
       goto yy315;
-    goto yy200;
+    goto yy201;
   yy282:
     yych = *++p;
-    if (yych == 'A')
+    if (yych == 'D')
       goto yy316;
-    if (yych == 'a')
+    if (yych == 'd')
       goto yy316;
-    goto yy200;
+    goto yy201;
   yy283:
     yych = *++p;
-    if (yych == 'E')
+    if (yych == 'A')
       goto yy317;
-    if (yych == 'e')
+    if (yych == 'a')
       goto yy317;
-    goto yy200;
+    goto yy201;
   yy284:
     yych = *++p;
-    if (yych == 'K')
-      goto yy233;
-    if (yych == 'k')
-      goto yy233;
-    goto yy200;
+    if (yych == 'E')
+      goto yy318;
+    if (yych == 'e')
+      goto yy318;
+    goto yy201;
   yy285:
     yych = *++p;
-    if (yych == 'N')
-      goto yy233;
-    if (yych == 'n')
-      goto yy233;
-    goto yy200;
+    if (yych == 'K')
+      goto yy234;
+    if (yych == 'k')
+      goto yy234;
+    goto yy201;
   yy286:
     yych = *++p;
-    if (yych == 'U')
-      goto yy318;
-    if (yych == 'u')
-      goto yy318;
-    goto yy200;
+    if (yych == 'N')
+      goto yy234;
+    if (yych == 'n')
+      goto yy234;
+    goto yy201;
   yy287:
     yych = *++p;
-    if (yych == 'R')
+    if (yych == 'U')
       goto yy319;
-    if (yych == 'r')
+    if (yych == 'u')
       goto yy319;
-    goto yy200;
+    goto yy201;
   yy288:
+    yych = *++p;
+    if (yych == 'R')
+      goto yy320;
+    if (yych == 'r')
+      goto yy320;
+    goto yy201;
+  yy289:
     yych = *++p;
     if (yych <= 'I') {
       if (yych == 'G')
-        goto yy308;
+        goto yy309;
       if (yych <= 'H')
-        goto yy200;
-      goto yy320;
+        goto yy201;
+      goto yy321;
     } else {
       if (yych <= 'g') {
         if (yych <= 'f')
-          goto yy200;
-        goto yy308;
+          goto yy201;
+        goto yy309;
       } else {
         if (yych == 'i')
-          goto yy320;
-        goto yy200;
+          goto yy321;
+        goto yy201;
       }
     }
-  yy289:
+  yy290:
     yych = *++p;
     if (yych == 'A')
-      goto yy279;
+      goto yy280;
     if (yych == 'a')
-      goto yy279;
-    goto yy200;
-  yy290:
+      goto yy280;
+    goto yy201;
+  yy291:
     yych = *++p;
     if (yych <= 0x1F) {
       if (yych <= 0x08)
-        goto yy200;
+        goto yy201;
       if (yych <= '\r')
-        goto yy321;
-      goto yy200;
+        goto yy322;
+      goto yy201;
     } else {
       if (yych <= ' ')
-        goto yy321;
+        goto yy322;
       if (yych == '>')
-        goto yy321;
-      goto yy200;
+        goto yy322;
+      goto yy201;
     }
-  yy291:
-    yych = *++p;
-    if (yych == 'I')
-      goto yy322;
-    if (yych == 'i')
-      goto yy322;
-    goto yy200;
   yy292:
     yych = *++p;
-    if (yych == 'R')
+    if (yych == 'I')
       goto yy323;
-    if (yych == 'r')
+    if (yych == 'i')
       goto yy323;
-    goto yy200;
+    goto yy201;
   yy293:
     yych = *++p;
-    if (yych == 'L')
-      goto yy252;
-    if (yych == 'l')
-      goto yy252;
-    goto yy200;
+    if (yych == 'R')
+      goto yy324;
+    if (yych == 'r')
+      goto yy324;
+    goto yy201;
   yy294:
     yych = *++p;
-    if (yych == 'M')
-      goto yy324;
-    if (yych == 'm')
-      goto yy324;
-    goto yy200;
+    if (yych == 'L')
+      goto yy253;
+    if (yych == 'l')
+      goto yy253;
+    goto yy201;
   yy295:
     yych = *++p;
-    if (yych == 'L')
-      goto yy303;
-    if (yych == 'l')
-      goto yy303;
-    goto yy200;
+    if (yych == 'M')
+      goto yy325;
+    if (yych == 'm')
+      goto yy325;
+    goto yy201;
   yy296:
     yych = *++p;
-    if (yych == 'T')
-      goto yy325;
-    if (yych == 't')
-      goto yy325;
-    goto yy200;
+    if (yych == 'L')
+      goto yy304;
+    if (yych == 'l')
+      goto yy304;
+    goto yy201;
   yy297:
     yych = *++p;
-    if (yych == 'O')
+    if (yych == 'T')
       goto yy326;
-    if (yych == 'o')
+    if (yych == 't')
       goto yy326;
-    goto yy200;
+    goto yy201;
   yy298:
     yych = *++p;
-    if (yych == 'A')
+    if (yych == 'O')
       goto yy327;
-    if (yych == 'a')
+    if (yych == 'o')
       goto yy327;
-    goto yy200;
+    goto yy201;
   yy299:
-    yych = *++p;
-    if (yych == 'C')
-      goto yy284;
-    if (yych == 'c')
-      goto yy284;
-    goto yy200;
-  yy300:
     yych = *++p;
     if (yych == 'A')
       goto yy328;
-    goto yy200;
-  yy301:
-    yych = *++p;
-    if (yych == 'E')
-      goto yy329;
-    if (yych == 'e')
-      goto yy329;
-    goto yy200;
-  yy302:
+    if (yych == 'a')
+      goto yy328;
+    goto yy201;
+  yy300:
     yych = *++p;
     if (yych == 'C')
-      goto yy295;
+      goto yy285;
     if (yych == 'c')
-      goto yy295;
-    goto yy200;
-  yy303:
+      goto yy285;
+    goto yy201;
+  yy301:
+    yych = *++p;
+    if (yych == 'A')
+      goto yy329;
+    goto yy201;
+  yy302:
     yych = *++p;
     if (yych == 'E')
-      goto yy233;
+      goto yy330;
     if (yych == 'e')
-      goto yy233;
-    goto yy200;
+      goto yy330;
+    goto yy201;
+  yy303:
+    yych = *++p;
+    if (yych == 'C')
+      goto yy296;
+    if (yych == 'c')
+      goto yy296;
+    goto yy201;
   yy304:
+    yych = *++p;
+    if (yych == 'E')
+      goto yy234;
+    if (yych == 'e')
+      goto yy234;
+    goto yy201;
+  yy305:
     yych = *++p;
     if (yych <= '/') {
       if (yych <= 0x1F) {
         if (yych <= 0x08)
-          goto yy200;
+          goto yy201;
         if (yych <= '\r')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= ' ')
-          goto yy249;
+          goto yy250;
         if (yych <= '.')
-          goto yy200;
-        goto yy250;
+          goto yy201;
+        goto yy251;
       }
     } else {
       if (yych <= 'E') {
         if (yych == '>')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= 'F')
-          goto yy330;
+          goto yy331;
         if (yych == 'f')
-          goto yy330;
-        goto yy200;
+          goto yy331;
+        goto yy201;
       }
     }
-  yy305:
-    yych = *++p;
-    if (yych == 'K')
-      goto yy331;
-    if (yych == 'k')
-      goto yy331;
-    goto yy200;
   yy306:
     yych = *++p;
-    if (yych == 'I')
-      goto yy320;
-    if (yych == 'i')
-      goto yy320;
-    goto yy200;
+    if (yych == 'K')
+      goto yy332;
+    if (yych == 'k')
+      goto yy332;
+    goto yy201;
   yy307:
     yych = *++p;
-    if (yych == 'E')
-      goto yy332;
-    if (yych == 'e')
-      goto yy332;
-    goto yy200;
+    if (yych == 'I')
+      goto yy321;
+    if (yych == 'i')
+      goto yy321;
+    goto yy201;
   yy308:
     yych = *++p;
-    if (yych == 'R')
+    if (yych == 'E')
       goto yy333;
-    if (yych == 'r')
+    if (yych == 'e')
       goto yy333;
-    goto yy200;
+    goto yy201;
   yy309:
     yych = *++p;
-    if (yych == 'I')
+    if (yych == 'R')
       goto yy334;
-    if (yych == 'i')
+    if (yych == 'r')
       goto yy334;
-    goto yy200;
+    goto yy201;
   yy310:
     yych = *++p;
-    if (yych == 'O')
+    if (yych == 'I')
       goto yy335;
-    if (yych == 'o')
+    if (yych == 'i')
       goto yy335;
-    goto yy200;
+    goto yy201;
   yy311:
     yych = *++p;
-    if (yych == 'D')
+    if (yych == 'O')
       goto yy336;
-    if (yych == 'd')
+    if (yych == 'o')
       goto yy336;
-    goto yy200;
+    goto yy201;
   yy312:
     yych = *++p;
-    if (yych == 'A')
-      goto yy230;
-    if (yych == 'a')
-      goto yy230;
-    goto yy200;
+    if (yych == 'D')
+      goto yy337;
+    if (yych == 'd')
+      goto yy337;
+    goto yy201;
   yy313:
     yych = *++p;
-    if (yych == 'R')
-      goto yy303;
-    if (yych == 'r')
-      goto yy303;
-    goto yy200;
+    if (yych == 'A')
+      goto yy231;
+    if (yych == 'a')
+      goto yy231;
+    goto yy201;
   yy314:
     yych = *++p;
-    if (yych == 'E')
-      goto yy337;
-    if (yych == 'e')
-      goto yy337;
-    goto yy200;
+    if (yych == 'R')
+      goto yy304;
+    if (yych == 'r')
+      goto yy304;
+    goto yy201;
   yy315:
+    yych = *++p;
+    if (yych == 'E')
+      goto yy338;
+    if (yych == 'e')
+      goto yy338;
+    goto yy201;
+  yy316:
     yych = *++p;
     if (yych <= '/') {
       if (yych <= 0x1F) {
         if (yych <= 0x08)
-          goto yy200;
+          goto yy201;
         if (yych <= '\r')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= ' ')
-          goto yy249;
+          goto yy250;
         if (yych <= '.')
-          goto yy200;
-        goto yy250;
+          goto yy201;
+        goto yy251;
       }
     } else {
       if (yych <= 'D') {
         if (yych == '>')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= 'E')
-          goto yy332;
+          goto yy333;
         if (yych == 'e')
-          goto yy332;
-        goto yy200;
+          goto yy333;
+        goto yy201;
       }
     }
-  yy316:
-    yych = *++p;
-    if (yych == 'M')
-      goto yy303;
-    if (yych == 'm')
-      goto yy303;
-    goto yy200;
   yy317:
     yych = *++p;
-    if (yych == 'N')
-      goto yy327;
-    if (yych == 'n')
-      goto yy327;
-    goto yy200;
+    if (yych == 'M')
+      goto yy304;
+    if (yych == 'm')
+      goto yy304;
+    goto yy201;
   yy318:
+    yych = *++p;
+    if (yych == 'N')
+      goto yy328;
+    if (yych == 'n')
+      goto yy328;
+    goto yy201;
+  yy319:
     yych = *++p;
     if (yych <= '/') {
       if (yych <= 0x1F) {
         if (yych <= 0x08)
-          goto yy200;
+          goto yy201;
         if (yych <= '\r')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= ' ')
-          goto yy249;
+          goto yy250;
         if (yych <= '.')
-          goto yy200;
-        goto yy250;
+          goto yy201;
+        goto yy251;
       }
     } else {
       if (yych <= 'H') {
         if (yych == '>')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= 'I')
-          goto yy338;
+          goto yy339;
         if (yych == 'i')
-          goto yy338;
-        goto yy200;
+          goto yy339;
+        goto yy201;
       }
     }
-  yy319:
-    yych = *++p;
-    if (yych == 'A')
-      goto yy339;
-    if (yych == 'a')
-      goto yy339;
-    goto yy200;
   yy320:
     yych = *++p;
-    if (yych == 'O')
-      goto yy285;
-    if (yych == 'o')
-      goto yy285;
-    goto yy200;
+    if (yych == 'A')
+      goto yy340;
+    if (yych == 'a')
+      goto yy340;
+    goto yy201;
   yy321:
+    yych = *++p;
+    if (yych == 'O')
+      goto yy286;
+    if (yych == 'o')
+      goto yy286;
+    goto yy201;
+  yy322:
     ++p;
     {
       return 1;
     }
-  yy322:
-    yych = *++p;
-    if (yych == 'P')
-      goto yy340;
-    if (yych == 'p')
-      goto yy340;
-    goto yy200;
   yy323:
     yych = *++p;
-    if (yych == 'C')
+    if (yych == 'P')
       goto yy341;
-    if (yych == 'c')
+    if (yych == 'p')
       goto yy341;
-    goto yy200;
+    goto yy201;
   yy324:
     yych = *++p;
-    if (yych == 'A')
+    if (yych == 'C')
       goto yy342;
-    if (yych == 'a')
+    if (yych == 'c')
       goto yy342;
-    goto yy200;
+    goto yy201;
   yy325:
     yych = *++p;
     if (yych == 'A')
       goto yy343;
     if (yych == 'a')
       goto yy343;
-    goto yy200;
+    goto yy201;
   yy326:
     yych = *++p;
-    if (yych == 'T')
-      goto yy233;
-    if (yych == 't')
-      goto yy233;
-    goto yy200;
+    if (yych == 'A')
+      goto yy344;
+    if (yych == 'a')
+      goto yy344;
+    goto yy201;
   yy327:
     yych = *++p;
-    if (yych == 'D')
-      goto yy233;
-    if (yych == 'd')
-      goto yy233;
-    goto yy200;
+    if (yych == 'T')
+      goto yy234;
+    if (yych == 't')
+      goto yy234;
+    goto yy201;
   yy328:
     yych = *++p;
-    if (yych == 'T')
-      goto yy344;
-    goto yy200;
+    if (yych == 'D')
+      goto yy234;
+    if (yych == 'd')
+      goto yy234;
+    goto yy201;
   yy329:
     yych = *++p;
-    if (yych == 'S')
+    if (yych == 'T')
       goto yy345;
-    if (yych == 's')
-      goto yy345;
-    goto yy200;
+    goto yy201;
   yy330:
     yych = *++p;
-    if (yych == 'O')
+    if (yych == 'S')
       goto yy346;
-    if (yych == 'o')
+    if (yych == 's')
       goto yy346;
-    goto yy200;
+    goto yy201;
   yy331:
     yych = *++p;
-    if (yych == 'Q')
+    if (yych == 'O')
       goto yy347;
-    if (yych == 'q')
+    if (yych == 'o')
       goto yy347;
-    goto yy200;
+    goto yy201;
   yy332:
     yych = *++p;
-    if (yych == 'R')
-      goto yy233;
-    if (yych == 'r')
-      goto yy233;
-    goto yy200;
+    if (yych == 'Q')
+      goto yy348;
+    if (yych == 'q')
+      goto yy348;
+    goto yy201;
   yy333:
     yych = *++p;
-    if (yych == 'O')
-      goto yy348;
-    if (yych == 'o')
-      goto yy348;
-    goto yy200;
+    if (yych == 'R')
+      goto yy234;
+    if (yych == 'r')
+      goto yy234;
+    goto yy201;
   yy334:
     yych = *++p;
-    if (yych == 'L')
-      goto yy345;
-    if (yych == 'l')
-      goto yy345;
-    goto yy200;
+    if (yych == 'O')
+      goto yy349;
+    if (yych == 'o')
+      goto yy349;
+    goto yy201;
   yy335:
     yych = *++p;
-    if (yych == 'G')
-      goto yy233;
-    if (yych == 'g')
-      goto yy233;
-    goto yy200;
+    if (yych == 'L')
+      goto yy346;
+    if (yych == 'l')
+      goto yy346;
+    goto yy201;
   yy336:
     yych = *++p;
-    if (yych == 'S')
-      goto yy349;
-    if (yych == 's')
-      goto yy349;
-    goto yy200;
+    if (yych == 'G')
+      goto yy234;
+    if (yych == 'g')
+      goto yy234;
+    goto yy201;
   yy337:
+    yych = *++p;
+    if (yych == 'S')
+      goto yy350;
+    if (yych == 's')
+      goto yy350;
+    goto yy201;
+  yy338:
     yych = *++p;
     if (yych <= '/') {
       if (yych <= 0x1F) {
         if (yych <= 0x08)
-          goto yy200;
+          goto yy201;
         if (yych <= '\r')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= ' ')
-          goto yy249;
+          goto yy250;
         if (yych <= '.')
-          goto yy200;
-        goto yy250;
+          goto yy201;
+        goto yy251;
       }
     } else {
       if (yych <= 'R') {
         if (yych == '>')
-          goto yy249;
-        goto yy200;
+          goto yy250;
+        goto yy201;
       } else {
         if (yych <= 'S')
-          goto yy349;
+          goto yy350;
         if (yych == 's')
-          goto yy349;
-        goto yy200;
+          goto yy350;
+        goto yy201;
       }
     }
-  yy338:
-    yych = *++p;
-    if (yych == 'T')
-      goto yy350;
-    if (yych == 't')
-      goto yy350;
-    goto yy200;
   yy339:
     yych = *++p;
-    if (yych == 'M')
+    if (yych == 'T')
       goto yy351;
-    if (yych == 'm')
+    if (yych == 't')
       goto yy351;
-    goto yy200;
+    goto yy201;
   yy340:
     yych = *++p;
-    if (yych == 'T')
-      goto yy290;
-    if (yych == 't')
-      goto yy290;
-    goto yy200;
+    if (yych == 'M')
+      goto yy352;
+    if (yych == 'm')
+      goto yy352;
+    goto yy201;
   yy341:
     yych = *++p;
-    if (yych == 'H')
-      goto yy233;
-    if (yych == 'h')
-      goto yy233;
-    goto yy200;
+    if (yych == 'T')
+      goto yy291;
+    if (yych == 't')
+      goto yy291;
+    goto yy201;
   yy342:
     yych = *++p;
-    if (yych == 'R')
-      goto yy271;
-    if (yych == 'r')
-      goto yy271;
-    goto yy200;
+    if (yych == 'H')
+      goto yy234;
+    if (yych == 'h')
+      goto yy234;
+    goto yy201;
   yy343:
     yych = *++p;
     if (yych == 'R')
-      goto yy352;
+      goto yy272;
     if (yych == 'r')
-      goto yy352;
-    goto yy200;
+      goto yy272;
+    goto yy201;
   yy344:
     yych = *++p;
-    if (yych == 'A')
+    if (yych == 'R')
       goto yy353;
-    goto yy200;
+    if (yych == 'r')
+      goto yy353;
+    goto yy201;
   yy345:
     yych = *++p;
-    if (yych == 'S')
-      goto yy233;
-    if (yych == 's')
-      goto yy233;
-    goto yy200;
+    if (yych == 'A')
+      goto yy354;
+    goto yy201;
   yy346:
     yych = *++p;
-    if (yych == 'N')
-      goto yy326;
-    if (yych == 'n')
-      goto yy326;
-    goto yy200;
+    if (yych == 'S')
+      goto yy234;
+    if (yych == 's')
+      goto yy234;
+    goto yy201;
   yy347:
     yych = *++p;
-    if (yych == 'U')
-      goto yy354;
-    if (yych == 'u')
-      goto yy354;
-    goto yy200;
+    if (yych == 'N')
+      goto yy327;
+    if (yych == 'n')
+      goto yy327;
+    goto yy201;
   yy348:
     yych = *++p;
     if (yych == 'U')
       goto yy355;
     if (yych == 'u')
       goto yy355;
-    goto yy200;
+    goto yy201;
   yy349:
     yych = *++p;
-    if (yych == 'E')
-      goto yy326;
-    if (yych == 'e')
-      goto yy326;
-    goto yy200;
+    if (yych == 'U')
+      goto yy356;
+    if (yych == 'u')
+      goto yy356;
+    goto yy201;
   yy350:
     yych = *++p;
     if (yych == 'E')
-      goto yy279;
+      goto yy327;
     if (yych == 'e')
-      goto yy279;
-    goto yy200;
+      goto yy327;
+    goto yy201;
   yy351:
     yych = *++p;
     if (yych == 'E')
-      goto yy345;
+      goto yy280;
     if (yych == 'e')
-      goto yy345;
-    goto yy200;
+      goto yy280;
+    goto yy201;
   yy352:
     yych = *++p;
     if (yych == 'E')
-      goto yy356;
+      goto yy346;
     if (yych == 'e')
-      goto yy356;
-    goto yy200;
+      goto yy346;
+    goto yy201;
   yy353:
     yych = *++p;
-    if (yych == '[')
+    if (yych == 'E')
       goto yy357;
-    goto yy200;
+    if (yych == 'e')
+      goto yy357;
+    goto yy201;
   yy354:
     yych = *++p;
-    if (yych == 'O')
+    if (yych == '[')
       goto yy358;
-    if (yych == 'o')
-      goto yy358;
-    goto yy200;
+    goto yy201;
   yy355:
     yych = *++p;
-    if (yych == 'P')
-      goto yy233;
-    if (yych == 'p')
-      goto yy233;
-    goto yy200;
+    if (yych == 'O')
+      goto yy359;
+    if (yych == 'o')
+      goto yy359;
+    goto yy201;
   yy356:
     yych = *++p;
-    if (yych == 'A')
-      goto yy290;
-    if (yych == 'a')
-      goto yy290;
-    goto yy200;
+    if (yych == 'P')
+      goto yy234;
+    if (yych == 'p')
+      goto yy234;
+    goto yy201;
   yy357:
+    yych = *++p;
+    if (yych == 'A')
+      goto yy291;
+    if (yych == 'a')
+      goto yy291;
+    goto yy201;
+  yy358:
     ++p;
     {
       return 5;
     }
-  yy358:
+  yy359:
     yych = *++p;
     if (yych == 'T')
-      goto yy303;
+      goto yy304;
     if (yych == 't')
-      goto yy303;
-    goto yy200;
+      goto yy304;
+    goto yy201;
   }
 }
 
@@ -7164,300 +7163,300 @@ bufsize_t _scan_html_block_start_7(const unsigned char *p) {
         224, 224, 224, 224};
     yych = *p;
     if (yych == '<')
-      goto yy361;
+      goto yy362;
     ++p;
-  yy360: { return 0; }
-  yy361:
+  yy361: { return 0; }
+  yy362:
     yyaccept = 0;
     yych = *(marker = ++p);
     if (yych <= '@') {
       if (yych != '/')
-        goto yy360;
+        goto yy361;
     } else {
       if (yych <= 'Z')
-        goto yy363;
+        goto yy364;
       if (yych <= '`')
-        goto yy360;
+        goto yy361;
       if (yych <= 'z')
-        goto yy363;
-      goto yy360;
+        goto yy364;
+      goto yy361;
     }
     yych = *++p;
     if (yych <= '@')
-      goto yy362;
+      goto yy363;
     if (yych <= 'Z')
-      goto yy364;
+      goto yy365;
     if (yych <= '`')
-      goto yy362;
+      goto yy363;
     if (yych <= 'z')
-      goto yy364;
-  yy362:
+      goto yy365;
+  yy363:
     p = marker;
     if (yyaccept == 0)
-      goto yy360;
+      goto yy361;
     else
-      goto yy371;
-  yy363:
+      goto yy372;
+  yy364:
     yych = *++p;
     if (yybm[0 + yych] & 2)
-      goto yy365;
+      goto yy366;
     if (yych <= '=') {
       if (yych <= '.') {
         if (yych == '-')
-          goto yy363;
-        goto yy362;
+          goto yy364;
+        goto yy363;
       } else {
         if (yych <= '/')
-          goto yy366;
+          goto yy367;
         if (yych <= '9')
-          goto yy363;
-        goto yy362;
+          goto yy364;
+        goto yy363;
       }
     } else {
       if (yych <= 'Z') {
         if (yych <= '>')
-          goto yy367;
+          goto yy368;
         if (yych <= '@')
-          goto yy362;
-        goto yy363;
-      } else {
-        if (yych <= '`')
-          goto yy362;
-        if (yych <= 'z')
           goto yy363;
-        goto yy362;
-      }
-    }
-  yy364:
-    yych = *++p;
-    if (yych <= '/') {
-      if (yych <= 0x1F) {
-        if (yych <= 0x08)
-          goto yy362;
-        if (yych <= '\r')
-          goto yy368;
-        goto yy362;
+        goto yy364;
       } else {
-        if (yych <= ' ')
-          goto yy368;
-        if (yych == '-')
-          goto yy364;
-        goto yy362;
-      }
-    } else {
-      if (yych <= '@') {
-        if (yych <= '9')
-          goto yy364;
-        if (yych == '>')
-          goto yy367;
-        goto yy362;
-      } else {
-        if (yych <= 'Z')
-          goto yy364;
         if (yych <= '`')
-          goto yy362;
+          goto yy363;
         if (yych <= 'z')
           goto yy364;
-        goto yy362;
+        goto yy363;
       }
     }
   yy365:
     yych = *++p;
-    if (yybm[0 + yych] & 2)
-      goto yy365;
-    if (yych <= '>') {
-      if (yych <= '9') {
-        if (yych != '/')
-          goto yy362;
-      } else {
-        if (yych <= ':')
+    if (yych <= '/') {
+      if (yych <= 0x1F) {
+        if (yych <= 0x08)
+          goto yy363;
+        if (yych <= '\r')
           goto yy369;
-        if (yych <= '=')
-          goto yy362;
-        goto yy367;
+        goto yy363;
+      } else {
+        if (yych <= ' ')
+          goto yy369;
+        if (yych == '-')
+          goto yy365;
+        goto yy363;
       }
     } else {
-      if (yych <= '^') {
-        if (yych <= '@')
-          goto yy362;
-        if (yych <= 'Z')
-          goto yy369;
-        goto yy362;
+      if (yych <= '@') {
+        if (yych <= '9')
+          goto yy365;
+        if (yych == '>')
+          goto yy368;
+        goto yy363;
       } else {
-        if (yych == '`')
-          goto yy362;
+        if (yych <= 'Z')
+          goto yy365;
+        if (yych <= '`')
+          goto yy363;
         if (yych <= 'z')
-          goto yy369;
-        goto yy362;
+          goto yy365;
+        goto yy363;
       }
     }
   yy366:
     yych = *++p;
-    if (yych != '>')
-      goto yy362;
+    if (yybm[0 + yych] & 2)
+      goto yy366;
+    if (yych <= '>') {
+      if (yych <= '9') {
+        if (yych != '/')
+          goto yy363;
+      } else {
+        if (yych <= ':')
+          goto yy370;
+        if (yych <= '=')
+          goto yy363;
+        goto yy368;
+      }
+    } else {
+      if (yych <= '^') {
+        if (yych <= '@')
+          goto yy363;
+        if (yych <= 'Z')
+          goto yy370;
+        goto yy363;
+      } else {
+        if (yych == '`')
+          goto yy363;
+        if (yych <= 'z')
+          goto yy370;
+        goto yy363;
+      }
+    }
   yy367:
     yych = *++p;
-    if (yybm[0 + yych] & 4)
-      goto yy367;
-    if (yych <= 0x08)
-      goto yy362;
-    if (yych <= '\n')
-      goto yy370;
-    if (yych <= '\v')
-      goto yy362;
-    if (yych <= '\r')
-      goto yy372;
-    goto yy362;
+    if (yych != '>')
+      goto yy363;
   yy368:
+    yych = *++p;
+    if (yybm[0 + yych] & 4)
+      goto yy368;
+    if (yych <= 0x08)
+      goto yy363;
+    if (yych <= '\n')
+      goto yy371;
+    if (yych <= '\v')
+      goto yy363;
+    if (yych <= '\r')
+      goto yy373;
+    goto yy363;
+  yy369:
     yych = *++p;
     if (yych <= 0x1F) {
       if (yych <= 0x08)
-        goto yy362;
+        goto yy363;
       if (yych <= '\r')
-        goto yy368;
-      goto yy362;
+        goto yy369;
+      goto yy363;
     } else {
       if (yych <= ' ')
-        goto yy368;
+        goto yy369;
       if (yych == '>')
-        goto yy367;
-      goto yy362;
+        goto yy368;
+      goto yy363;
     }
-  yy369:
+  yy370:
     yych = *++p;
     if (yybm[0 + yych] & 8)
-      goto yy369;
+      goto yy370;
     if (yych <= ',') {
       if (yych <= '\r') {
         if (yych <= 0x08)
-          goto yy362;
-        goto yy373;
+          goto yy363;
+        goto yy374;
       } else {
         if (yych == ' ')
-          goto yy373;
-        goto yy362;
+          goto yy374;
+        goto yy363;
       }
     } else {
       if (yych <= '<') {
         if (yych <= '/')
-          goto yy366;
-        goto yy362;
+          goto yy367;
+        goto yy363;
       } else {
         if (yych <= '=')
-          goto yy374;
+          goto yy375;
         if (yych <= '>')
-          goto yy367;
-        goto yy362;
+          goto yy368;
+        goto yy363;
       }
     }
-  yy370:
+  yy371:
     yyaccept = 1;
     yych = *(marker = ++p);
     if (yybm[0 + yych] & 4)
-      goto yy367;
+      goto yy368;
     if (yych <= 0x08)
-      goto yy371;
-    if (yych <= '\n')
-      goto yy370;
-    if (yych <= '\v')
-      goto yy371;
-    if (yych <= '\r')
       goto yy372;
-  yy371: { return 7; }
-  yy372:
-    ++p;
-    goto yy371;
+    if (yych <= '\n')
+      goto yy371;
+    if (yych <= '\v')
+      goto yy372;
+    if (yych <= '\r')
+      goto yy373;
+  yy372: { return 7; }
   yy373:
+    ++p;
+    goto yy372;
+  yy374:
     yych = *++p;
     if (yych <= '<') {
       if (yych <= ' ') {
         if (yych <= 0x08)
-          goto yy362;
+          goto yy363;
         if (yych <= '\r')
-          goto yy373;
+          goto yy374;
         if (yych <= 0x1F)
-          goto yy362;
-        goto yy373;
+          goto yy363;
+        goto yy374;
       } else {
         if (yych <= '/') {
           if (yych <= '.')
-            goto yy362;
-          goto yy366;
+            goto yy363;
+          goto yy367;
         } else {
           if (yych == ':')
-            goto yy369;
-          goto yy362;
+            goto yy370;
+          goto yy363;
         }
       }
     } else {
       if (yych <= 'Z') {
         if (yych <= '=')
-          goto yy374;
+          goto yy375;
         if (yych <= '>')
-          goto yy367;
+          goto yy368;
         if (yych <= '@')
-          goto yy362;
-        goto yy369;
+          goto yy363;
+        goto yy370;
       } else {
         if (yych <= '_') {
           if (yych <= '^')
-            goto yy362;
-          goto yy369;
+            goto yy363;
+          goto yy370;
         } else {
           if (yych <= '`')
-            goto yy362;
+            goto yy363;
           if (yych <= 'z')
-            goto yy369;
-          goto yy362;
+            goto yy370;
+          goto yy363;
         }
       }
     }
-  yy374:
-    yych = *++p;
-    if (yybm[0 + yych] & 32)
-      goto yy375;
-    if (yych <= 0x00)
-      goto yy362;
-    if (yych <= ' ')
-      goto yy374;
-    if (yych <= '"')
-      goto yy376;
-    if (yych <= '\'')
-      goto yy377;
-    goto yy362;
   yy375:
     yych = *++p;
     if (yybm[0 + yych] & 32)
-      goto yy375;
-    if (yych <= 0x00)
-      goto yy362;
-    if (yych <= ' ')
-      goto yy365;
-    if (yych == '>')
-      goto yy367;
-    goto yy362;
-  yy376:
-    yych = *++p;
-    if (yybm[0 + yych] & 64)
       goto yy376;
     if (yych <= 0x00)
-      goto yy362;
-    goto yy378;
-  yy377:
-    yych = *++p;
-    if (yybm[0 + yych] & 128)
+      goto yy363;
+    if (yych <= ' ')
+      goto yy375;
+    if (yych <= '"')
       goto yy377;
-    if (yych <= 0x00)
-      goto yy362;
-  yy378:
+    if (yych <= '\'')
+      goto yy378;
+    goto yy363;
+  yy376:
     yych = *++p;
-    if (yybm[0 + yych] & 2)
-      goto yy365;
-    if (yych == '/')
+    if (yybm[0 + yych] & 32)
+      goto yy376;
+    if (yych <= 0x00)
+      goto yy363;
+    if (yych <= ' ')
       goto yy366;
     if (yych == '>')
+      goto yy368;
+    goto yy363;
+  yy377:
+    yych = *++p;
+    if (yybm[0 + yych] & 64)
+      goto yy377;
+    if (yych <= 0x00)
+      goto yy363;
+    goto yy379;
+  yy378:
+    yych = *++p;
+    if (yybm[0 + yych] & 128)
+      goto yy378;
+    if (yych <= 0x00)
+      goto yy363;
+  yy379:
+    yych = *++p;
+    if (yybm[0 + yych] & 2)
+      goto yy366;
+    if (yych == '/')
       goto yy367;
-    goto yy362;
+    if (yych == '>')
+      goto yy368;
+    goto yy363;
   }
 }
 
@@ -7488,404 +7487,404 @@ bufsize_t _scan_html_block_end_1(const unsigned char *p) {
     yych = *p;
     if (yych <= '\n') {
       if (yych <= 0x00)
-        goto yy380;
+        goto yy381;
       if (yych <= '\t')
-        goto yy382;
+        goto yy383;
     } else {
       if (yych == '<')
-        goto yy383;
-      goto yy382;
+        goto yy384;
+      goto yy383;
     }
-  yy380:
+  yy381:
     ++p;
-  yy381: { return 0; }
-  yy382:
-    yyaccept = 0;
-    yych = *(marker = ++p);
-    if (yych <= 0x00)
-      goto yy381;
-    if (yych == '\n')
-      goto yy381;
-    goto yy385;
+  yy382: { return 0; }
   yy383:
     yyaccept = 0;
     yych = *(marker = ++p);
+    if (yych <= 0x00)
+      goto yy382;
+    if (yych == '\n')
+      goto yy382;
+    goto yy386;
+  yy384:
+    yyaccept = 0;
+    yych = *(marker = ++p);
     if (yych <= '\n') {
       if (yych <= 0x00)
-        goto yy381;
+        goto yy382;
       if (yych <= '\t')
-        goto yy385;
-      goto yy381;
+        goto yy386;
+      goto yy382;
     } else {
       if (yych == '/')
-        goto yy388;
-      goto yy385;
+        goto yy389;
+      goto yy386;
     }
-  yy384:
-    yych = *++p;
   yy385:
-    if (yybm[0 + yych] & 64)
-      goto yy384;
-    if (yych >= '\v')
-      goto yy387;
+    yych = *++p;
   yy386:
+    if (yybm[0 + yych] & 64)
+      goto yy385;
+    if (yych >= '\v')
+      goto yy388;
+  yy387:
     p = marker;
     if (yyaccept == 0)
-      goto yy381;
+      goto yy382;
     else
-      goto yy401;
-  yy387:
-    yych = *++p;
-    if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= '\n') {
-      if (yych <= 0x00)
-        goto yy386;
-      if (yych <= '\t')
-        goto yy384;
-      goto yy386;
-    } else {
-      if (yych != '/')
-        goto yy384;
-    }
+      goto yy402;
   yy388:
     yych = *++p;
     if (yybm[0 + yych] & 128)
+      goto yy388;
+    if (yych <= '\n') {
+      if (yych <= 0x00)
+        goto yy387;
+      if (yych <= '\t')
+        goto yy385;
       goto yy387;
-    if (yych <= 'S') {
-      if (yych <= '\n') {
-        if (yych <= 0x00)
-          goto yy386;
-        if (yych <= '\t')
-          goto yy384;
-        goto yy386;
-      } else {
-        if (yych == 'P')
-          goto yy389;
-        if (yych <= 'R')
-          goto yy384;
-        goto yy390;
-      }
     } else {
-      if (yych <= 'p') {
-        if (yych <= 'T')
-          goto yy391;
-        if (yych <= 'o')
-          goto yy384;
-      } else {
-        if (yych <= 'r')
-          goto yy384;
-        if (yych <= 's')
-          goto yy390;
-        if (yych <= 't')
-          goto yy391;
-        goto yy384;
-      }
+      if (yych != '/')
+        goto yy385;
     }
   yy389:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= 'Q') {
-      if (yych <= 0x00)
-        goto yy386;
-      if (yych == '\n')
-        goto yy386;
-      goto yy384;
+      goto yy388;
+    if (yych <= 'S') {
+      if (yych <= '\n') {
+        if (yych <= 0x00)
+          goto yy387;
+        if (yych <= '\t')
+          goto yy385;
+        goto yy387;
+      } else {
+        if (yych == 'P')
+          goto yy390;
+        if (yych <= 'R')
+          goto yy385;
+        goto yy391;
+      }
     } else {
-      if (yych <= 'R')
-        goto yy392;
-      if (yych == 'r')
-        goto yy392;
-      goto yy384;
+      if (yych <= 'p') {
+        if (yych <= 'T')
+          goto yy392;
+        if (yych <= 'o')
+          goto yy385;
+      } else {
+        if (yych <= 'r')
+          goto yy385;
+        if (yych <= 's')
+          goto yy391;
+        if (yych <= 't')
+          goto yy392;
+        goto yy385;
+      }
     }
   yy390:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= 'S') {
-      if (yych <= '\n') {
-        if (yych <= 0x00)
-          goto yy386;
-        if (yych <= '\t')
-          goto yy384;
-        goto yy386;
-      } else {
-        if (yych == 'C')
-          goto yy393;
-        goto yy384;
-      }
+      goto yy388;
+    if (yych <= 'Q') {
+      if (yych <= 0x00)
+        goto yy387;
+      if (yych == '\n')
+        goto yy387;
+      goto yy385;
     } else {
-      if (yych <= 'c') {
-        if (yych <= 'T')
-          goto yy394;
-        if (yych <= 'b')
-          goto yy384;
+      if (yych <= 'R')
         goto yy393;
-      } else {
-        if (yych == 't')
-          goto yy394;
-        goto yy384;
-      }
+      if (yych == 'r')
+        goto yy393;
+      goto yy385;
     }
   yy391:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= 'D') {
-      if (yych <= 0x00)
-        goto yy386;
-      if (yych == '\n')
-        goto yy386;
-      goto yy384;
+      goto yy388;
+    if (yych <= 'S') {
+      if (yych <= '\n') {
+        if (yych <= 0x00)
+          goto yy387;
+        if (yych <= '\t')
+          goto yy385;
+        goto yy387;
+      } else {
+        if (yych == 'C')
+          goto yy394;
+        goto yy385;
+      }
     } else {
-      if (yych <= 'E')
-        goto yy395;
-      if (yych == 'e')
-        goto yy395;
-      goto yy384;
+      if (yych <= 'c') {
+        if (yych <= 'T')
+          goto yy395;
+        if (yych <= 'b')
+          goto yy385;
+        goto yy394;
+      } else {
+        if (yych == 't')
+          goto yy395;
+        goto yy385;
+      }
     }
   yy392:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
+      goto yy388;
     if (yych <= 'D') {
       if (yych <= 0x00)
-        goto yy386;
+        goto yy387;
       if (yych == '\n')
-        goto yy386;
-      goto yy384;
+        goto yy387;
+      goto yy385;
     } else {
       if (yych <= 'E')
         goto yy396;
       if (yych == 'e')
         goto yy396;
-      goto yy384;
+      goto yy385;
     }
   yy393:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= 'Q') {
+      goto yy388;
+    if (yych <= 'D') {
       if (yych <= 0x00)
-        goto yy386;
+        goto yy387;
       if (yych == '\n')
-        goto yy386;
-      goto yy384;
+        goto yy387;
+      goto yy385;
     } else {
-      if (yych <= 'R')
+      if (yych <= 'E')
         goto yy397;
-      if (yych == 'r')
+      if (yych == 'e')
         goto yy397;
-      goto yy384;
+      goto yy385;
     }
   yy394:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= 'X') {
+      goto yy388;
+    if (yych <= 'Q') {
       if (yych <= 0x00)
-        goto yy386;
+        goto yy387;
       if (yych == '\n')
-        goto yy386;
-      goto yy384;
+        goto yy387;
+      goto yy385;
     } else {
-      if (yych <= 'Y')
+      if (yych <= 'R')
         goto yy398;
-      if (yych == 'y')
+      if (yych == 'r')
         goto yy398;
-      goto yy384;
+      goto yy385;
     }
   yy395:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= 'W') {
+      goto yy388;
+    if (yych <= 'X') {
       if (yych <= 0x00)
-        goto yy386;
+        goto yy387;
       if (yych == '\n')
-        goto yy386;
-      goto yy384;
+        goto yy387;
+      goto yy385;
     } else {
-      if (yych <= 'X')
+      if (yych <= 'Y')
         goto yy399;
-      if (yych == 'x')
+      if (yych == 'y')
         goto yy399;
-      goto yy384;
+      goto yy385;
     }
   yy396:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= '\n') {
+      goto yy388;
+    if (yych <= 'W') {
       if (yych <= 0x00)
-        goto yy386;
-      if (yych <= '\t')
-        goto yy384;
-      goto yy386;
+        goto yy387;
+      if (yych == '\n')
+        goto yy387;
+      goto yy385;
     } else {
-      if (yych == '>')
+      if (yych <= 'X')
         goto yy400;
-      goto yy384;
+      if (yych == 'x')
+        goto yy400;
+      goto yy385;
     }
   yy397:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= 'H') {
+      goto yy388;
+    if (yych <= '\n') {
       if (yych <= 0x00)
-        goto yy386;
-      if (yych == '\n')
-        goto yy386;
-      goto yy384;
+        goto yy387;
+      if (yych <= '\t')
+        goto yy385;
+      goto yy387;
     } else {
-      if (yych <= 'I')
-        goto yy402;
-      if (yych == 'i')
-        goto yy402;
-      goto yy384;
+      if (yych == '>')
+        goto yy401;
+      goto yy385;
     }
   yy398:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= 'K') {
+      goto yy388;
+    if (yych <= 'H') {
       if (yych <= 0x00)
-        goto yy386;
+        goto yy387;
       if (yych == '\n')
-        goto yy386;
-      goto yy384;
+        goto yy387;
+      goto yy385;
     } else {
-      if (yych <= 'L')
-        goto yy392;
-      if (yych == 'l')
-        goto yy392;
-      goto yy384;
+      if (yych <= 'I')
+        goto yy403;
+      if (yych == 'i')
+        goto yy403;
+      goto yy385;
     }
   yy399:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= 'S') {
+      goto yy388;
+    if (yych <= 'K') {
       if (yych <= 0x00)
-        goto yy386;
+        goto yy387;
       if (yych == '\n')
-        goto yy386;
-      goto yy384;
+        goto yy387;
+      goto yy385;
     } else {
-      if (yych <= 'T')
-        goto yy403;
-      if (yych == 't')
-        goto yy403;
-      goto yy384;
+      if (yych <= 'L')
+        goto yy393;
+      if (yych == 'l')
+        goto yy393;
+      goto yy385;
     }
   yy400:
+    yych = *++p;
+    if (yybm[0 + yych] & 128)
+      goto yy388;
+    if (yych <= 'S') {
+      if (yych <= 0x00)
+        goto yy387;
+      if (yych == '\n')
+        goto yy387;
+      goto yy385;
+    } else {
+      if (yych <= 'T')
+        goto yy404;
+      if (yych == 't')
+        goto yy404;
+      goto yy385;
+    }
+  yy401:
     yyaccept = 1;
     yych = *(marker = ++p);
     if (yybm[0 + yych] & 64)
-      goto yy384;
+      goto yy385;
     if (yych >= '\v')
-      goto yy387;
-  yy401: { return (bufsize_t)(p - start); }
-  yy402:
-    yych = *++p;
-    if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= 'O') {
-      if (yych <= 0x00)
-        goto yy386;
-      if (yych == '\n')
-        goto yy386;
-      goto yy384;
-    } else {
-      if (yych <= 'P')
-        goto yy404;
-      if (yych == 'p')
-        goto yy404;
-      goto yy384;
-    }
+      goto yy388;
+  yy402: { return (bufsize_t)(p - start); }
   yy403:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= '@') {
+      goto yy388;
+    if (yych <= 'O') {
       if (yych <= 0x00)
-        goto yy386;
+        goto yy387;
       if (yych == '\n')
-        goto yy386;
-      goto yy384;
+        goto yy387;
+      goto yy385;
     } else {
-      if (yych <= 'A')
+      if (yych <= 'P')
         goto yy405;
-      if (yych == 'a')
+      if (yych == 'p')
         goto yy405;
-      goto yy384;
+      goto yy385;
     }
   yy404:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= 'S') {
+      goto yy388;
+    if (yych <= '@') {
       if (yych <= 0x00)
-        goto yy386;
+        goto yy387;
       if (yych == '\n')
-        goto yy386;
-      goto yy384;
+        goto yy387;
+      goto yy385;
     } else {
-      if (yych <= 'T')
-        goto yy396;
-      if (yych == 't')
-        goto yy396;
-      goto yy384;
+      if (yych <= 'A')
+        goto yy406;
+      if (yych == 'a')
+        goto yy406;
+      goto yy385;
     }
   yy405:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= 'Q') {
+      goto yy388;
+    if (yych <= 'S') {
       if (yych <= 0x00)
-        goto yy386;
+        goto yy387;
       if (yych == '\n')
-        goto yy386;
-      goto yy384;
+        goto yy387;
+      goto yy385;
     } else {
-      if (yych <= 'R')
-        goto yy406;
-      if (yych != 'r')
-        goto yy384;
+      if (yych <= 'T')
+        goto yy397;
+      if (yych == 't')
+        goto yy397;
+      goto yy385;
     }
   yy406:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
-    if (yych <= 'D') {
+      goto yy388;
+    if (yych <= 'Q') {
       if (yych <= 0x00)
-        goto yy386;
+        goto yy387;
       if (yych == '\n')
-        goto yy386;
-      goto yy384;
+        goto yy387;
+      goto yy385;
     } else {
-      if (yych <= 'E')
+      if (yych <= 'R')
         goto yy407;
-      if (yych != 'e')
-        goto yy384;
+      if (yych != 'r')
+        goto yy385;
     }
   yy407:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy387;
+      goto yy388;
+    if (yych <= 'D') {
+      if (yych <= 0x00)
+        goto yy387;
+      if (yych == '\n')
+        goto yy387;
+      goto yy385;
+    } else {
+      if (yych <= 'E')
+        goto yy408;
+      if (yych != 'e')
+        goto yy385;
+    }
+  yy408:
+    yych = *++p;
+    if (yybm[0 + yych] & 128)
+      goto yy388;
     if (yych <= '@') {
       if (yych <= 0x00)
-        goto yy386;
+        goto yy387;
       if (yych == '\n')
-        goto yy386;
-      goto yy384;
+        goto yy387;
+      goto yy385;
     } else {
       if (yych <= 'A')
-        goto yy396;
+        goto yy397;
       if (yych == 'a')
-        goto yy396;
-      goto yy384;
+        goto yy397;
+      goto yy385;
     }
   }
 }
@@ -7917,73 +7916,73 @@ bufsize_t _scan_html_block_end_2(const unsigned char *p) {
     yych = *p;
     if (yych <= '\n') {
       if (yych <= 0x00)
-        goto yy409;
+        goto yy410;
       if (yych <= '\t')
-        goto yy411;
+        goto yy412;
     } else {
       if (yych == '-')
-        goto yy412;
-      goto yy411;
+        goto yy413;
+      goto yy412;
     }
-  yy409:
+  yy410:
     ++p;
-  yy410: { return 0; }
-  yy411:
-    yyaccept = 0;
-    yych = *(marker = ++p);
-    if (yych <= 0x00)
-      goto yy410;
-    if (yych == '\n')
-      goto yy410;
-    goto yy414;
+  yy411: { return 0; }
   yy412:
     yyaccept = 0;
     yych = *(marker = ++p);
-    if (yybm[0 + yych] & 64)
-      goto yy413;
-    if (yych <= '\n')
-      goto yy410;
-    goto yy417;
+    if (yych <= 0x00)
+      goto yy411;
+    if (yych == '\n')
+      goto yy411;
+    goto yy415;
   yy413:
-    yych = *++p;
-  yy414:
+    yyaccept = 0;
+    yych = *(marker = ++p);
     if (yybm[0 + yych] & 64)
-      goto yy413;
-    if (yych >= '\v')
-      goto yy416;
+      goto yy414;
+    if (yych <= '\n')
+      goto yy411;
+    goto yy418;
+  yy414:
+    yych = *++p;
   yy415:
+    if (yybm[0 + yych] & 64)
+      goto yy414;
+    if (yych >= '\v')
+      goto yy417;
+  yy416:
     p = marker;
     if (yyaccept == 0)
-      goto yy410;
+      goto yy411;
     else
-      goto yy418;
-  yy416:
-    yych = *++p;
-    if (yybm[0 + yych] & 64)
-      goto yy413;
-    if (yych <= '\n')
-      goto yy415;
+      goto yy419;
   yy417:
     yych = *++p;
+    if (yybm[0 + yych] & 64)
+      goto yy414;
+    if (yych <= '\n')
+      goto yy416;
+  yy418:
+    yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy417;
+      goto yy418;
     if (yych <= '\n') {
       if (yych <= 0x00)
-        goto yy415;
+        goto yy416;
       if (yych <= '\t')
-        goto yy413;
-      goto yy415;
+        goto yy414;
+      goto yy416;
     } else {
       if (yych != '>')
-        goto yy413;
+        goto yy414;
     }
     yyaccept = 1;
     yych = *(marker = ++p);
     if (yybm[0 + yych] & 64)
-      goto yy413;
+      goto yy414;
     if (yych >= '\v')
-      goto yy416;
-  yy418: { return (bufsize_t)(p - start); }
+      goto yy417;
+  yy419: { return (bufsize_t)(p - start); }
   }
 }
 
@@ -8014,74 +8013,74 @@ bufsize_t _scan_html_block_end_3(const unsigned char *p) {
     yych = *p;
     if (yych <= '\n') {
       if (yych <= 0x00)
-        goto yy420;
+        goto yy421;
       if (yych <= '\t')
-        goto yy422;
+        goto yy423;
     } else {
       if (yych == '?')
-        goto yy423;
-      goto yy422;
+        goto yy424;
+      goto yy423;
     }
-  yy420:
+  yy421:
     ++p;
-  yy421: { return 0; }
-  yy422:
-    yyaccept = 0;
-    yych = *(marker = ++p);
-    if (yych <= 0x00)
-      goto yy421;
-    if (yych == '\n')
-      goto yy421;
-    goto yy425;
+  yy422: { return 0; }
   yy423:
     yyaccept = 0;
     yych = *(marker = ++p);
+    if (yych <= 0x00)
+      goto yy422;
+    if (yych == '\n')
+      goto yy422;
+    goto yy426;
+  yy424:
+    yyaccept = 0;
+    yych = *(marker = ++p);
     if (yych <= '\n') {
       if (yych <= 0x00)
-        goto yy421;
+        goto yy422;
       if (yych <= '\t')
-        goto yy425;
-      goto yy421;
+        goto yy426;
+      goto yy422;
     } else {
       if (yych == '>')
-        goto yy428;
-      goto yy425;
+        goto yy429;
+      goto yy426;
     }
-  yy424:
-    yych = *++p;
   yy425:
-    if (yybm[0 + yych] & 64)
-      goto yy424;
-    if (yych >= '\v')
-      goto yy427;
+    yych = *++p;
   yy426:
+    if (yybm[0 + yych] & 64)
+      goto yy425;
+    if (yych >= '\v')
+      goto yy428;
+  yy427:
     p = marker;
     if (yyaccept == 0)
-      goto yy421;
+      goto yy422;
     else
-      goto yy429;
-  yy427:
+      goto yy430;
+  yy428:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy427;
+      goto yy428;
     if (yych <= '\n') {
       if (yych <= 0x00)
-        goto yy426;
+        goto yy427;
       if (yych <= '\t')
-        goto yy424;
-      goto yy426;
+        goto yy425;
+      goto yy427;
     } else {
       if (yych != '>')
-        goto yy424;
+        goto yy425;
     }
-  yy428:
+  yy429:
     yyaccept = 1;
     yych = *(marker = ++p);
     if (yybm[0 + yych] & 64)
-      goto yy424;
+      goto yy425;
     if (yych >= '\v')
-      goto yy427;
-  yy429: { return (bufsize_t)(p - start); }
+      goto yy428;
+  yy430: { return (bufsize_t)(p - start); }
   }
 }
 
@@ -8115,42 +8114,42 @@ bufsize_t _scan_html_block_end_4(const unsigned char *p) {
         128, 128, 128, 128};
     yych = *p;
     if (yybm[0 + yych] & 64)
-      goto yy434;
+      goto yy435;
     if (yych <= 0x00)
-      goto yy431;
+      goto yy432;
     if (yych != '\n')
-      goto yy433;
-  yy431:
+      goto yy434;
+  yy432:
     ++p;
-  yy432: { return 0; }
-  yy433:
+  yy433: { return 0; }
+  yy434:
     yyaccept = 0;
     yych = *(marker = ++p);
     if (yych <= 0x00)
-      goto yy432;
+      goto yy433;
     if (yych == '\n')
-      goto yy432;
-    goto yy437;
-  yy434:
+      goto yy433;
+    goto yy438;
+  yy435:
     yyaccept = 1;
     yych = *(marker = ++p);
     if (yybm[0 + yych] & 128)
-      goto yy436;
+      goto yy437;
     if (yych >= '\v')
-      goto yy434;
-  yy435: { return (bufsize_t)(p - start); }
-  yy436:
-    yych = *++p;
+      goto yy435;
+  yy436: { return (bufsize_t)(p - start); }
   yy437:
+    yych = *++p;
+  yy438:
     if (yybm[0 + yych] & 128)
-      goto yy436;
+      goto yy437;
     if (yych >= '\v')
-      goto yy434;
+      goto yy435;
     p = marker;
     if (yyaccept == 0)
-      goto yy432;
+      goto yy433;
     else
-      goto yy435;
+      goto yy436;
   }
 }
 
@@ -8181,73 +8180,73 @@ bufsize_t _scan_html_block_end_5(const unsigned char *p) {
     yych = *p;
     if (yych <= '\n') {
       if (yych <= 0x00)
-        goto yy439;
+        goto yy440;
       if (yych <= '\t')
-        goto yy441;
+        goto yy442;
     } else {
       if (yych == ']')
-        goto yy442;
-      goto yy441;
+        goto yy443;
+      goto yy442;
     }
-  yy439:
+  yy440:
     ++p;
-  yy440: { return 0; }
-  yy441:
-    yyaccept = 0;
-    yych = *(marker = ++p);
-    if (yych <= 0x00)
-      goto yy440;
-    if (yych == '\n')
-      goto yy440;
-    goto yy444;
+  yy441: { return 0; }
   yy442:
     yyaccept = 0;
     yych = *(marker = ++p);
-    if (yybm[0 + yych] & 64)
-      goto yy443;
-    if (yych <= '\n')
-      goto yy440;
-    goto yy447;
+    if (yych <= 0x00)
+      goto yy441;
+    if (yych == '\n')
+      goto yy441;
+    goto yy445;
   yy443:
-    yych = *++p;
-  yy444:
+    yyaccept = 0;
+    yych = *(marker = ++p);
     if (yybm[0 + yych] & 64)
-      goto yy443;
-    if (yych >= '\v')
-      goto yy446;
+      goto yy444;
+    if (yych <= '\n')
+      goto yy441;
+    goto yy448;
+  yy444:
+    yych = *++p;
   yy445:
+    if (yybm[0 + yych] & 64)
+      goto yy444;
+    if (yych >= '\v')
+      goto yy447;
+  yy446:
     p = marker;
     if (yyaccept == 0)
-      goto yy440;
+      goto yy441;
     else
-      goto yy448;
-  yy446:
-    yych = *++p;
-    if (yybm[0 + yych] & 64)
-      goto yy443;
-    if (yych <= '\n')
-      goto yy445;
+      goto yy449;
   yy447:
     yych = *++p;
+    if (yybm[0 + yych] & 64)
+      goto yy444;
+    if (yych <= '\n')
+      goto yy446;
+  yy448:
+    yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy447;
+      goto yy448;
     if (yych <= '\n') {
       if (yych <= 0x00)
-        goto yy445;
+        goto yy446;
       if (yych <= '\t')
-        goto yy443;
-      goto yy445;
+        goto yy444;
+      goto yy446;
     } else {
       if (yych != '>')
-        goto yy443;
+        goto yy444;
     }
     yyaccept = 1;
     yych = *(marker = ++p);
     if (yybm[0 + yych] & 64)
-      goto yy443;
+      goto yy444;
     if (yych >= '\v')
-      goto yy446;
-  yy448: { return (bufsize_t)(p - start); }
+      goto yy447;
+  yy449: { return (bufsize_t)(p - start); }
   }
 }
 
@@ -8283,91 +8282,91 @@ bufsize_t _scan_link_title(const unsigned char *p) {
     yych = *p;
     if (yych <= '&') {
       if (yych == '"')
-        goto yy451;
+        goto yy452;
     } else {
       if (yych <= '\'')
-        goto yy452;
-      if (yych <= '(')
         goto yy453;
+      if (yych <= '(')
+        goto yy454;
     }
     ++p;
-  yy450: { return 0; }
-  yy451:
-    yych = *(marker = ++p);
-    if (yych <= 0x00)
-      goto yy450;
-    goto yy455;
+  yy451: { return 0; }
   yy452:
     yych = *(marker = ++p);
     if (yych <= 0x00)
-      goto yy450;
-    goto yy460;
+      goto yy451;
+    goto yy456;
   yy453:
     yych = *(marker = ++p);
     if (yych <= 0x00)
-      goto yy450;
-    if (yych == '(')
-      goto yy450;
-    goto yy463;
+      goto yy451;
+    goto yy461;
   yy454:
-    yych = *++p;
-  yy455:
-    if (yybm[0 + yych] & 32)
-      goto yy454;
+    yych = *(marker = ++p);
     if (yych <= 0x00)
-      goto yy456;
-    if (yych <= '"')
-      goto yy457;
-    goto yy458;
+      goto yy451;
+    if (yych == '(')
+      goto yy451;
+    goto yy464;
+  yy455:
+    yych = *++p;
   yy456:
-    p = marker;
-    goto yy450;
+    if (yybm[0 + yych] & 32)
+      goto yy455;
+    if (yych <= 0x00)
+      goto yy457;
+    if (yych <= '"')
+      goto yy458;
+    goto yy459;
   yy457:
+    p = marker;
+    goto yy451;
+  yy458:
     ++p;
     {
       return (bufsize_t)(p - start);
     }
-  yy458:
-    yych = *++p;
-    if (yych <= 0x00)
-      goto yy456;
-    goto yy454;
   yy459:
     yych = *++p;
-  yy460:
-    if (yybm[0 + yych] & 64)
-      goto yy459;
     if (yych <= 0x00)
-      goto yy456;
+      goto yy457;
+    goto yy455;
+  yy460:
+    yych = *++p;
+  yy461:
+    if (yybm[0 + yych] & 64)
+      goto yy460;
+    if (yych <= 0x00)
+      goto yy457;
     if (yych >= '(')
-      goto yy461;
+      goto yy462;
     ++p;
     {
       return (bufsize_t)(p - start);
     }
-  yy461:
-    yych = *++p;
-    if (yych <= 0x00)
-      goto yy456;
-    goto yy459;
   yy462:
     yych = *++p;
+    if (yych <= 0x00)
+      goto yy457;
+    goto yy460;
   yy463:
+    yych = *++p;
+  yy464:
     if (yybm[0 + yych] & 128)
-      goto yy462;
+      goto yy463;
     if (yych <= '(')
-      goto yy456;
+      goto yy457;
     if (yych >= '*')
-      goto yy464;
+      goto yy465;
     ++p;
     {
       return (bufsize_t)(p - start);
     }
-  yy464:
+  yy465:
     yych = *++p;
     if (yych <= 0x00)
-      goto yy456;
-    goto yy462;
+      goto yy457;
+    goto yy463;
   }
 }
 
@@ -8393,15 +8392,15 @@ bufsize_t _scan_spacechars(const unsigned char *p) {
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0,   0,   0,   0,   0,   0, 0};
     yych = *p;
     if (yybm[0 + yych] & 128)
-      goto yy466;
+      goto yy467;
     ++p;
     {
       return 0;
     }
-  yy466:
+  yy467:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy466;
+      goto yy467;
     {
       return (bufsize_t)(p - start);
     }
@@ -8430,108 +8429,108 @@ bufsize_t _scan_atx_heading_start(const unsigned char *p) {
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0,   0,   0, 0, 0};
     yych = *p;
     if (yych == '#')
-      goto yy469;
+      goto yy470;
     ++p;
-  yy468: { return 0; }
-  yy469:
+  yy469: { return 0; }
+  yy470:
     yych = *(marker = ++p);
     if (yybm[0 + yych] & 128)
-      goto yy470;
+      goto yy471;
     if (yych <= '\f') {
       if (yych <= 0x08)
-        goto yy468;
+        goto yy469;
       if (yych <= '\n')
-        goto yy472;
-      goto yy468;
-    } else {
-      if (yych <= '\r')
-        goto yy472;
-      if (yych == '#')
         goto yy473;
-      goto yy468;
-    }
-  yy470:
-    yych = *++p;
-    if (yybm[0 + yych] & 128)
-      goto yy470;
-  yy471: { return (bufsize_t)(p - start); }
-  yy472:
-    ++p;
-    goto yy471;
-  yy473:
-    yych = *++p;
-    if (yybm[0 + yych] & 128)
-      goto yy470;
-    if (yych <= '\f') {
-      if (yych <= 0x08)
-        goto yy474;
-      if (yych <= '\n')
-        goto yy472;
+      goto yy469;
     } else {
       if (yych <= '\r')
-        goto yy472;
+        goto yy473;
       if (yych == '#')
+        goto yy474;
+      goto yy469;
+    }
+  yy471:
+    yych = *++p;
+    if (yybm[0 + yych] & 128)
+      goto yy471;
+  yy472: { return (bufsize_t)(p - start); }
+  yy473:
+    ++p;
+    goto yy472;
+  yy474:
+    yych = *++p;
+    if (yybm[0 + yych] & 128)
+      goto yy471;
+    if (yych <= '\f') {
+      if (yych <= 0x08)
+        goto yy475;
+      if (yych <= '\n')
+        goto yy473;
+    } else {
+      if (yych <= '\r')
+        goto yy473;
+      if (yych == '#')
+        goto yy476;
+    }
+  yy475:
+    p = marker;
+    goto yy469;
+  yy476:
+    yych = *++p;
+    if (yybm[0 + yych] & 128)
+      goto yy471;
+    if (yych <= '\f') {
+      if (yych <= 0x08)
+        goto yy475;
+      if (yych <= '\n')
+        goto yy473;
+      goto yy475;
+    } else {
+      if (yych <= '\r')
+        goto yy473;
+      if (yych != '#')
         goto yy475;
     }
-  yy474:
-    p = marker;
-    goto yy468;
-  yy475:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy470;
+      goto yy471;
     if (yych <= '\f') {
       if (yych <= 0x08)
-        goto yy474;
+        goto yy475;
       if (yych <= '\n')
-        goto yy472;
-      goto yy474;
+        goto yy473;
+      goto yy475;
     } else {
       if (yych <= '\r')
-        goto yy472;
+        goto yy473;
       if (yych != '#')
-        goto yy474;
+        goto yy475;
     }
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy470;
+      goto yy471;
     if (yych <= '\f') {
       if (yych <= 0x08)
-        goto yy474;
+        goto yy475;
       if (yych <= '\n')
-        goto yy472;
-      goto yy474;
+        goto yy473;
+      goto yy475;
     } else {
       if (yych <= '\r')
-        goto yy472;
+        goto yy473;
       if (yych != '#')
-        goto yy474;
+        goto yy475;
     }
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy470;
-    if (yych <= '\f') {
-      if (yych <= 0x08)
-        goto yy474;
-      if (yych <= '\n')
-        goto yy472;
-      goto yy474;
-    } else {
-      if (yych <= '\r')
-        goto yy472;
-      if (yych != '#')
-        goto yy474;
-    }
-    yych = *++p;
-    if (yybm[0 + yych] & 128)
-      goto yy470;
+      goto yy471;
     if (yych <= 0x08)
-      goto yy474;
+      goto yy475;
     if (yych <= '\n')
-      goto yy472;
+      goto yy473;
     if (yych == '\r')
-      goto yy472;
-    goto yy474;
+      goto yy473;
+    goto yy475;
   }
 }
 
@@ -8557,121 +8556,121 @@ bufsize_t _scan_setext_heading_line(const unsigned char *p) {
         0, 0,  0, 0, 0, 0, 0, 0, 0, 0,  0,  0, 0, 0};
     yych = *p;
     if (yych == '-')
-      goto yy478;
-    if (yych == '=')
       goto yy479;
+    if (yych == '=')
+      goto yy480;
     ++p;
-  yy477: { return 0; }
-  yy478:
-    yych = *(marker = ++p);
-    if (yybm[0 + yych] & 64)
-      goto yy484;
-    if (yych <= '\f') {
-      if (yych <= 0x08)
-        goto yy477;
-      if (yych <= '\n')
-        goto yy481;
-      goto yy477;
-    } else {
-      if (yych <= '\r')
-        goto yy481;
-      if (yych == ' ')
-        goto yy481;
-      goto yy477;
-    }
+  yy478: { return 0; }
   yy479:
     yych = *(marker = ++p);
-    if (yybm[0 + yych] & 128)
-      goto yy488;
+    if (yybm[0 + yych] & 64)
+      goto yy485;
     if (yych <= '\f') {
       if (yych <= 0x08)
-        goto yy477;
+        goto yy478;
       if (yych <= '\n')
-        goto yy486;
-      goto yy477;
+        goto yy482;
+      goto yy478;
     } else {
       if (yych <= '\r')
-        goto yy486;
+        goto yy482;
       if (yych == ' ')
-        goto yy486;
-      goto yy477;
+        goto yy482;
+      goto yy478;
     }
   yy480:
-    yych = *++p;
+    yych = *(marker = ++p);
+    if (yybm[0 + yych] & 128)
+      goto yy489;
+    if (yych <= '\f') {
+      if (yych <= 0x08)
+        goto yy478;
+      if (yych <= '\n')
+        goto yy487;
+      goto yy478;
+    } else {
+      if (yych <= '\r')
+        goto yy487;
+      if (yych == ' ')
+        goto yy487;
+      goto yy478;
+    }
   yy481:
-    if (yybm[0 + yych] & 32)
-      goto yy480;
-    if (yych <= 0x08)
-      goto yy482;
-    if (yych <= '\n')
-      goto yy483;
-    if (yych == '\r')
-      goto yy483;
+    yych = *++p;
   yy482:
-    p = marker;
-    goto yy477;
+    if (yybm[0 + yych] & 32)
+      goto yy481;
+    if (yych <= 0x08)
+      goto yy483;
+    if (yych <= '\n')
+      goto yy484;
+    if (yych == '\r')
+      goto yy484;
   yy483:
+    p = marker;
+    goto yy478;
+  yy484:
     ++p;
     {
       return 2;
     }
-  yy484:
-    yych = *++p;
-    if (yybm[0 + yych] & 32)
-      goto yy480;
-    if (yych <= '\f') {
-      if (yych <= 0x08)
-        goto yy482;
-      if (yych <= '\n')
-        goto yy483;
-      goto yy482;
-    } else {
-      if (yych <= '\r')
-        goto yy483;
-      if (yych == '-')
-        goto yy484;
-      goto yy482;
-    }
   yy485:
     yych = *++p;
-  yy486:
+    if (yybm[0 + yych] & 32)
+      goto yy481;
     if (yych <= '\f') {
       if (yych <= 0x08)
-        goto yy482;
-      if (yych <= '\t')
-        goto yy485;
-      if (yych >= '\v')
-        goto yy482;
+        goto yy483;
+      if (yych <= '\n')
+        goto yy484;
+      goto yy483;
     } else {
       if (yych <= '\r')
-        goto yy487;
-      if (yych == ' ')
+        goto yy484;
+      if (yych == '-')
         goto yy485;
-      goto yy482;
+      goto yy483;
     }
+  yy486:
+    yych = *++p;
   yy487:
+    if (yych <= '\f') {
+      if (yych <= 0x08)
+        goto yy483;
+      if (yych <= '\t')
+        goto yy486;
+      if (yych >= '\v')
+        goto yy483;
+    } else {
+      if (yych <= '\r')
+        goto yy488;
+      if (yych == ' ')
+        goto yy486;
+      goto yy483;
+    }
+  yy488:
     ++p;
     {
       return 1;
     }
-  yy488:
+  yy489:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy488;
+      goto yy489;
     if (yych <= '\f') {
       if (yych <= 0x08)
-        goto yy482;
+        goto yy483;
       if (yych <= '\t')
-        goto yy485;
+        goto yy486;
       if (yych <= '\n')
-        goto yy487;
-      goto yy482;
+        goto yy488;
+      goto yy483;
     } else {
       if (yych <= '\r')
-        goto yy487;
+        goto yy488;
       if (yych == ' ')
-        goto yy485;
-      goto yy482;
+        goto yy486;
+      goto yy483;
     }
   }
 }
@@ -8705,96 +8704,96 @@ bufsize_t _scan_open_code_fence(const unsigned char *p) {
         192, 192, 192, 192};
     yych = *p;
     if (yych == '`')
-      goto yy491;
-    if (yych == '~')
       goto yy492;
-    ++p;
-  yy490: { return 0; }
-  yy491:
-    yych = *(marker = ++p);
-    if (yych == '`')
+    if (yych == '~')
       goto yy493;
-    goto yy490;
+    ++p;
+  yy491: { return 0; }
   yy492:
     yych = *(marker = ++p);
-    if (yych == '~')
-      goto yy495;
-    goto yy490;
+    if (yych == '`')
+      goto yy494;
+    goto yy491;
   yy493:
+    yych = *(marker = ++p);
+    if (yych == '~')
+      goto yy496;
+    goto yy491;
+  yy494:
     yych = *++p;
     if (yybm[0 + yych] & 16)
-      goto yy496;
-  yy494:
-    p = marker;
-    goto yy490;
-  yy495:
-    yych = *++p;
-    if (yybm[0 + yych] & 32)
       goto yy497;
-    goto yy494;
+  yy495:
+    p = marker;
+    goto yy491;
   yy496:
     yych = *++p;
+    if (yybm[0 + yych] & 32)
+      goto yy498;
+    goto yy495;
+  yy497:
+    yych = *++p;
     if (yybm[0 + yych] & 16)
-      goto yy496;
+      goto yy497;
     if (yych <= '\n') {
       if (yych <= 0x00)
-        goto yy494;
+        goto yy495;
       if (yych <= '\t') {
-        marker = p;
-        goto yy498;
-      }
-      marker = p;
-      goto yy499;
-    } else {
-      if (yych == '\r') {
         marker = p;
         goto yy499;
       }
       marker = p;
-      goto yy498;
-    }
-  yy497:
-    yych = *++p;
-    if (yybm[0 + yych] & 32)
-      goto yy497;
-    if (yych <= '\n') {
-      if (yych <= 0x00)
-        goto yy494;
-      if (yych <= '\t') {
+      goto yy500;
+    } else {
+      if (yych == '\r') {
         marker = p;
         goto yy500;
       }
       marker = p;
-      goto yy501;
-    } else {
-      if (yych == '\r') {
+      goto yy499;
+    }
+  yy498:
+    yych = *++p;
+    if (yybm[0 + yych] & 32)
+      goto yy498;
+    if (yych <= '\n') {
+      if (yych <= 0x00)
+        goto yy495;
+      if (yych <= '\t') {
         marker = p;
         goto yy501;
       }
       marker = p;
-      goto yy500;
+      goto yy502;
+    } else {
+      if (yych == '\r') {
+        marker = p;
+        goto yy502;
+      }
+      marker = p;
+      goto yy501;
     }
-  yy498:
+  yy499:
     yych = *++p;
     if (yybm[0 + yych] & 64)
-      goto yy498;
+      goto yy499;
     if (yych <= 0x00)
-      goto yy494;
+      goto yy495;
     if (yych >= 0x0E)
-      goto yy494;
-  yy499:
+      goto yy495;
+  yy500:
     ++p;
     p = marker;
     {
       return (bufsize_t)(p - start);
     }
-  yy500:
+  yy501:
     yych = *++p;
     if (yybm[0 + yych] & 128)
-      goto yy500;
+      goto yy501;
     if (yych <= 0x00)
-      goto yy494;
-  yy501:
+      goto yy495;
+  yy502:
     ++p;
     p = marker;
     {
@@ -8825,120 +8824,120 @@ bufsize_t _scan_close_code_fence(const unsigned char *p) {
         0, 0, 0, 0, 0, 0, 0, 0, 0,  0,   0,   0, 0, 0};
     yych = *p;
     if (yych == '`')
-      goto yy504;
-    if (yych == '~')
       goto yy505;
-    ++p;
-  yy503: { return 0; }
-  yy504:
-    yych = *(marker = ++p);
-    if (yych == '`')
+    if (yych == '~')
       goto yy506;
-    goto yy503;
+    ++p;
+  yy504: { return 0; }
   yy505:
     yych = *(marker = ++p);
-    if (yych == '~')
-      goto yy508;
-    goto yy503;
+    if (yych == '`')
+      goto yy507;
+    goto yy504;
   yy506:
+    yych = *(marker = ++p);
+    if (yych == '~')
+      goto yy509;
+    goto yy504;
+  yy507:
     yych = *++p;
     if (yybm[0 + yych] & 32)
-      goto yy509;
-  yy507:
-    p = marker;
-    goto yy503;
-  yy508:
-    yych = *++p;
-    if (yybm[0 + yych] & 64)
       goto yy510;
-    goto yy507;
+  yy508:
+    p = marker;
+    goto yy504;
   yy509:
     yych = *++p;
-    if (yybm[0 + yych] & 32)
-      goto yy509;
-    if (yych <= '\f') {
-      if (yych <= 0x08)
-        goto yy507;
-      if (yych <= '\t') {
-        marker = p;
-        goto yy511;
-      }
-      if (yych <= '\n') {
-        marker = p;
-        goto yy512;
-      }
-      goto yy507;
-    } else {
-      if (yych <= '\r') {
-        marker = p;
-        goto yy512;
-      }
-      if (yych == ' ') {
-        marker = p;
-        goto yy511;
-      }
-      goto yy507;
-    }
+    if (yybm[0 + yych] & 64)
+      goto yy511;
+    goto yy508;
   yy510:
     yych = *++p;
-    if (yybm[0 + yych] & 64)
+    if (yybm[0 + yych] & 32)
       goto yy510;
     if (yych <= '\f') {
       if (yych <= 0x08)
-        goto yy507;
+        goto yy508;
       if (yych <= '\t') {
         marker = p;
-        goto yy513;
+        goto yy512;
       }
       if (yych <= '\n') {
         marker = p;
-        goto yy514;
+        goto yy513;
       }
-      goto yy507;
+      goto yy508;
     } else {
       if (yych <= '\r') {
         marker = p;
-        goto yy514;
+        goto yy513;
       }
       if (yych == ' ') {
         marker = p;
-        goto yy513;
+        goto yy512;
       }
-      goto yy507;
+      goto yy508;
     }
   yy511:
     yych = *++p;
-    if (yybm[0 + yych] & 128)
+    if (yybm[0 + yych] & 64)
       goto yy511;
-    if (yych <= 0x08)
-      goto yy507;
-    if (yych <= '\n')
-      goto yy512;
-    if (yych != '\r')
-      goto yy507;
+    if (yych <= '\f') {
+      if (yych <= 0x08)
+        goto yy508;
+      if (yych <= '\t') {
+        marker = p;
+        goto yy514;
+      }
+      if (yych <= '\n') {
+        marker = p;
+        goto yy515;
+      }
+      goto yy508;
+    } else {
+      if (yych <= '\r') {
+        marker = p;
+        goto yy515;
+      }
+      if (yych == ' ') {
+        marker = p;
+        goto yy514;
+      }
+      goto yy508;
+    }
   yy512:
+    yych = *++p;
+    if (yybm[0 + yych] & 128)
+      goto yy512;
+    if (yych <= 0x08)
+      goto yy508;
+    if (yych <= '\n')
+      goto yy513;
+    if (yych != '\r')
+      goto yy508;
+  yy513:
     ++p;
     p = marker;
     {
       return (bufsize_t)(p - start);
     }
-  yy513:
+  yy514:
     yych = *++p;
     if (yych <= '\f') {
       if (yych <= 0x08)
-        goto yy507;
+        goto yy508;
       if (yych <= '\t')
-        goto yy513;
+        goto yy514;
       if (yych >= '\v')
-        goto yy507;
+        goto yy508;
     } else {
       if (yych <= '\r')
-        goto yy514;
+        goto yy515;
       if (yych == ' ')
-        goto yy513;
-      goto yy507;
+        goto yy514;
+      goto yy508;
     }
-  yy514:
+  yy515:
     ++p;
     p = marker;
     {
@@ -8960,305 +8959,305 @@ bufsize_t _scan_dangerous_url(const unsigned char *p) {
     if (yych <= 'V') {
       if (yych <= 'F') {
         if (yych == 'D')
-          goto yy517;
-        if (yych >= 'F')
           goto yy518;
+        if (yych >= 'F')
+          goto yy519;
       } else {
         if (yych == 'J')
-          goto yy519;
-        if (yych >= 'V')
           goto yy520;
+        if (yych >= 'V')
+          goto yy521;
       }
     } else {
       if (yych <= 'f') {
         if (yych == 'd')
-          goto yy517;
-        if (yych >= 'f')
           goto yy518;
+        if (yych >= 'f')
+          goto yy519;
       } else {
         if (yych <= 'j') {
           if (yych >= 'j')
-            goto yy519;
+            goto yy520;
         } else {
           if (yych == 'v')
-            goto yy520;
+            goto yy521;
         }
       }
     }
     ++p;
-  yy516: { return 0; }
-  yy517:
-    yyaccept = 0;
-    yych = *(marker = ++p);
-    if (yych == 'A')
-      goto yy521;
-    if (yych == 'a')
-      goto yy521;
-    goto yy516;
+  yy517: { return 0; }
   yy518:
     yyaccept = 0;
     yych = *(marker = ++p);
-    if (yych == 'I')
-      goto yy523;
-    if (yych == 'i')
-      goto yy523;
-    goto yy516;
+    if (yych == 'A')
+      goto yy522;
+    if (yych == 'a')
+      goto yy522;
+    goto yy517;
   yy519:
     yyaccept = 0;
     yych = *(marker = ++p);
-    if (yych == 'A')
+    if (yych == 'I')
       goto yy524;
-    if (yych == 'a')
+    if (yych == 'i')
       goto yy524;
-    goto yy516;
+    goto yy517;
   yy520:
     yyaccept = 0;
     yych = *(marker = ++p);
-    if (yych == 'B')
+    if (yych == 'A')
       goto yy525;
-    if (yych == 'b')
+    if (yych == 'a')
       goto yy525;
-    goto yy516;
+    goto yy517;
   yy521:
+    yyaccept = 0;
+    yych = *(marker = ++p);
+    if (yych == 'B')
+      goto yy526;
+    if (yych == 'b')
+      goto yy526;
+    goto yy517;
+  yy522:
     yych = *++p;
     if (yych == 'T')
-      goto yy526;
+      goto yy527;
     if (yych == 't')
-      goto yy526;
-  yy522:
+      goto yy527;
+  yy523:
     p = marker;
     if (yyaccept == 0)
-      goto yy516;
+      goto yy517;
     else
-      goto yy534;
-  yy523:
-    yych = *++p;
-    if (yych == 'L')
-      goto yy527;
-    if (yych == 'l')
-      goto yy527;
-    goto yy522;
+      goto yy535;
   yy524:
     yych = *++p;
-    if (yych == 'V')
+    if (yych == 'L')
       goto yy528;
-    if (yych == 'v')
+    if (yych == 'l')
       goto yy528;
-    goto yy522;
+    goto yy523;
   yy525:
     yych = *++p;
-    if (yych == 'S')
+    if (yych == 'V')
       goto yy529;
-    if (yych == 's')
+    if (yych == 'v')
       goto yy529;
-    goto yy522;
+    goto yy523;
   yy526:
     yych = *++p;
-    if (yych == 'A')
+    if (yych == 'S')
       goto yy530;
-    if (yych == 'a')
+    if (yych == 's')
       goto yy530;
-    goto yy522;
+    goto yy523;
   yy527:
     yych = *++p;
-    if (yych == 'E')
+    if (yych == 'A')
       goto yy531;
-    if (yych == 'e')
+    if (yych == 'a')
       goto yy531;
-    goto yy522;
+    goto yy523;
   yy528:
     yych = *++p;
-    if (yych == 'A')
-      goto yy525;
-    if (yych == 'a')
-      goto yy525;
-    goto yy522;
+    if (yych == 'E')
+      goto yy532;
+    if (yych == 'e')
+      goto yy532;
+    goto yy523;
   yy529:
     yych = *++p;
-    if (yych == 'C')
-      goto yy532;
-    if (yych == 'c')
-      goto yy532;
-    goto yy522;
+    if (yych == 'A')
+      goto yy526;
+    if (yych == 'a')
+      goto yy526;
+    goto yy523;
   yy530:
     yych = *++p;
-    if (yych == ':')
+    if (yych == 'C')
       goto yy533;
-    goto yy522;
+    if (yych == 'c')
+      goto yy533;
+    goto yy523;
   yy531:
     yych = *++p;
     if (yych == ':')
-      goto yy535;
-    goto yy522;
+      goto yy534;
+    goto yy523;
   yy532:
     yych = *++p;
-    if (yych == 'R')
+    if (yych == ':')
       goto yy536;
-    if (yych == 'r')
-      goto yy536;
-    goto yy522;
+    goto yy523;
   yy533:
+    yych = *++p;
+    if (yych == 'R')
+      goto yy537;
+    if (yych == 'r')
+      goto yy537;
+    goto yy523;
+  yy534:
     yyaccept = 1;
     yych = *(marker = ++p);
     if (yych == 'I')
-      goto yy537;
+      goto yy538;
     if (yych == 'i')
-      goto yy537;
-  yy534: { return (bufsize_t)(p - start); }
-  yy535:
-    ++p;
-    goto yy534;
+      goto yy538;
+  yy535: { return (bufsize_t)(p - start); }
   yy536:
-    yych = *++p;
-    if (yych == 'I')
-      goto yy538;
-    if (yych == 'i')
-      goto yy538;
-    goto yy522;
+    ++p;
+    goto yy535;
   yy537:
     yych = *++p;
-    if (yych == 'M')
+    if (yych == 'I')
       goto yy539;
-    if (yych == 'm')
+    if (yych == 'i')
       goto yy539;
-    goto yy522;
+    goto yy523;
   yy538:
     yych = *++p;
-    if (yych == 'P')
+    if (yych == 'M')
       goto yy540;
-    if (yych == 'p')
+    if (yych == 'm')
       goto yy540;
-    goto yy522;
+    goto yy523;
   yy539:
     yych = *++p;
-    if (yych == 'A')
+    if (yych == 'P')
       goto yy541;
-    if (yych == 'a')
+    if (yych == 'p')
       goto yy541;
-    goto yy522;
+    goto yy523;
   yy540:
     yych = *++p;
-    if (yych == 'T')
-      goto yy531;
-    if (yych == 't')
-      goto yy531;
-    goto yy522;
+    if (yych == 'A')
+      goto yy542;
+    if (yych == 'a')
+      goto yy542;
+    goto yy523;
   yy541:
     yych = *++p;
-    if (yych == 'G')
-      goto yy542;
-    if (yych != 'g')
-      goto yy522;
+    if (yych == 'T')
+      goto yy532;
+    if (yych == 't')
+      goto yy532;
+    goto yy523;
   yy542:
     yych = *++p;
-    if (yych == 'E')
+    if (yych == 'G')
       goto yy543;
-    if (yych != 'e')
-      goto yy522;
+    if (yych != 'g')
+      goto yy523;
   yy543:
     yych = *++p;
+    if (yych == 'E')
+      goto yy544;
+    if (yych != 'e')
+      goto yy523;
+  yy544:
+    yych = *++p;
     if (yych != '/')
-      goto yy522;
+      goto yy523;
     yych = *++p;
     if (yych <= 'W') {
       if (yych <= 'J') {
         if (yych == 'G')
-          goto yy544;
+          goto yy545;
         if (yych <= 'I')
-          goto yy522;
-        goto yy545;
+          goto yy523;
+        goto yy546;
       } else {
         if (yych == 'P')
-          goto yy546;
+          goto yy547;
         if (yych <= 'V')
-          goto yy522;
-        goto yy547;
+          goto yy523;
+        goto yy548;
       }
     } else {
       if (yych <= 'j') {
         if (yych == 'g')
-          goto yy544;
+          goto yy545;
         if (yych <= 'i')
-          goto yy522;
-        goto yy545;
+          goto yy523;
+        goto yy546;
       } else {
         if (yych <= 'p') {
           if (yych <= 'o')
-            goto yy522;
-          goto yy546;
+            goto yy523;
+          goto yy547;
         } else {
           if (yych == 'w')
-            goto yy547;
-          goto yy522;
+            goto yy548;
+          goto yy523;
         }
       }
     }
-  yy544:
-    yych = *++p;
-    if (yych == 'I')
-      goto yy548;
-    if (yych == 'i')
-      goto yy548;
-    goto yy522;
   yy545:
     yych = *++p;
-    if (yych == 'P')
+    if (yych == 'I')
       goto yy549;
-    if (yych == 'p')
+    if (yych == 'i')
       goto yy549;
-    goto yy522;
+    goto yy523;
   yy546:
     yych = *++p;
-    if (yych == 'N')
+    if (yych == 'P')
       goto yy550;
-    if (yych == 'n')
+    if (yych == 'p')
       goto yy550;
-    goto yy522;
+    goto yy523;
   yy547:
     yych = *++p;
-    if (yych == 'E')
+    if (yych == 'N')
       goto yy551;
-    if (yych == 'e')
+    if (yych == 'n')
       goto yy551;
-    goto yy522;
+    goto yy523;
   yy548:
     yych = *++p;
-    if (yych == 'F')
+    if (yych == 'E')
       goto yy552;
-    if (yych == 'f')
+    if (yych == 'e')
       goto yy552;
-    goto yy522;
+    goto yy523;
   yy549:
     yych = *++p;
-    if (yych == 'E')
-      goto yy550;
-    if (yych != 'e')
-      goto yy522;
+    if (yych == 'F')
+      goto yy553;
+    if (yych == 'f')
+      goto yy553;
+    goto yy523;
   yy550:
     yych = *++p;
-    if (yych == 'G')
-      goto yy552;
-    if (yych == 'g')
-      goto yy552;
-    goto yy522;
+    if (yych == 'E')
+      goto yy551;
+    if (yych != 'e')
+      goto yy523;
   yy551:
     yych = *++p;
-    if (yych == 'B')
+    if (yych == 'G')
       goto yy553;
-    if (yych == 'b')
+    if (yych == 'g')
       goto yy553;
-    goto yy522;
+    goto yy523;
   yy552:
+    yych = *++p;
+    if (yych == 'B')
+      goto yy554;
+    if (yych == 'b')
+      goto yy554;
+    goto yy523;
+  yy553:
     ++p;
     {
       return 0;
     }
-  yy553:
+  yy554:
     yych = *++p;
     if (yych == 'P')
-      goto yy552;
+      goto yy553;
     if (yych == 'p')
-      goto yy552;
-    goto yy522;
+      goto yy553;
+    goto yy523;
   }
 }
