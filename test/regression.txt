@@ -429,3 +429,24 @@ definition.
 <li>l</li>
 </ul>
 ````````````````````````````````
+
+Issue kivikakk/comrak#996: An unmatched backtick run shouldn't
+cause subsequent successful matches to also write to the pathological
+backtick cache.
+```````````````````````````````` example
+Type ``` to start a block, then `x` or `a*b*c`
+.
+<p>Type ``` to start a block, then <code>x</code> or <code>a*b*c</code></p>
+````````````````````````````````
+
+```````````````````````````````` example
+a `` `x` `y` `z`
+.
+<p>a `` <code>x</code> <code>y</code> <code>z</code></p>
+````````````````````````````````
+
+```````````````````````````````` example
+a ``` ``x`` `y` ``z``
+.
+<p>a ``` <code>x</code> <code>y</code> <code>z</code></p>
+````````````````````````````````
