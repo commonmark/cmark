@@ -342,7 +342,7 @@ static bufsize_t scan_to_closing_backticks(subject *subj,
       numticks++;
     }
     // store position of ender
-    if (numticks <= MAXBACKTICKS) {
+    if (numticks <= MAXBACKTICKS && !subj->scanned_for_backticks) {
       subj->backticks[numticks] = subj->pos - numticks;
     }
     if (numticks == openticklength) {
