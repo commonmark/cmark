@@ -875,6 +875,29 @@ static void render_commonmark(test_batch_runner *runner) {
   free(commonmark);
   cmark_node_free(tab_url_doc);
 
+  // shortest_unused_backtick_sequence tracks the backtick runs in the code in
+  // a 32 bit array, so a code span holding a run of every length from 1 to 31
+  // leaves only 32 free.  This code also holds a run of exactly 32, which
+  // would close a 32 backtick delimiter and leave the rest of the code to be
+  // reparsed as Markdown.
+  static const char backtick_runs[] =
+      "a`x``x```x````x`````x``````x```````x````````x`````````x``````````x``"
+      "`````````x````````````x`````````````x``````````````x```````````````x"
+      "````````````````x`````````````````x``````````````````x``````````````"
+      "`````x````````````````````x`````````````````````x```````````````````"
+      "```x```````````````````````x````````````````````````x```````````````"
+      "``````````x``````````````````````````x```````````````````````````x``"
+      "``````````````````````````x`````````````````````````````x```````````"
+      "```````````````````x```````````````````````````````x````````````````"
+      "````````````````x";
+  cmark_node *backtick_span = cmark_node_new(CMARK_NODE_CODE);
+  cmark_node_set_literal(backtick_span, backtick_runs);
+  commonmark = cmark_render_commonmark(backtick_span, CMARK_OPT_DEFAULT, 0);
+  INT_EQ(runner, (int)strspn(commonmark, "`"), 33,
+         "size code span delimiter past the longest backtick run");
+  free(commonmark);
+  cmark_node_free(backtick_span);
+
   cmark_node_free(text);
   cmark_node_free(doc);
 }
