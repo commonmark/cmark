@@ -239,6 +239,11 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node,
         renderer->begin_content = true;
       }
       if (node->first_child == NULL) {
+        // An empty item has no child to set the tight list status
+        // when entered, so set it here from its own list; otherwise
+        // the stale status can make a tight list loose or a loose
+        // list tight.
+        renderer->in_tight_list_item = cmark_node_get_list_tight(node->parent);
         BLANKLINE();
       } else {
         for (i = marker_width; i--;) {

@@ -875,6 +875,28 @@ static void render_commonmark(test_batch_runner *runner) {
   free(commonmark);
   cmark_node_free(tab_url_doc);
 
+  // An empty item is followed by a blank line only when its own list is
+  // loose.  A blank line in a tight list would make it loose, and a missing
+  // one in a loose list would make it tight.
+  static const char empty_item_tight[] = "- \n- a\n";
+  cmark_node *empty_item_tight_doc = cmark_parse_document(
+      empty_item_tight, sizeof(empty_item_tight) - 1, CMARK_OPT_DEFAULT);
+  commonmark =
+      cmark_render_commonmark(empty_item_tight_doc, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, commonmark, "- \n- a\n", "render empty item in tight list");
+  free(commonmark);
+  cmark_node_free(empty_item_tight_doc);
+
+  static const char empty_item_loose[] = "- - \n\n  - a\n";
+  cmark_node *empty_item_loose_doc = cmark_parse_document(
+      empty_item_loose, sizeof(empty_item_loose) - 1, CMARK_OPT_DEFAULT);
+  commonmark =
+      cmark_render_commonmark(empty_item_loose_doc, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, commonmark, "- - \n  \n  - a\n",
+         "render empty item in loose list");
+  free(commonmark);
+  cmark_node_free(empty_item_loose_doc);
+
   cmark_node_free(text);
   cmark_node_free(doc);
 }
