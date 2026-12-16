@@ -141,6 +141,16 @@ You can cross-compile a Windows binary and dll on linux if you have the
 
 The binaries will be in `build-mingw/windows/bin`.
 
+The default tool prefix is `i686-w64-mingw32`. To build for 64-bit
+Windows, pass `HOST` and use a fresh build directory so CMake won't
+reuse the cached compilers.
+
+    make mingw HOST=x86_64-w64-mingw32 MINGW_BUILDDIR=build-mingw64
+
+You can also pass `CC` and `CXX` on the make command line to select
+different compiler names. Set `HOST` when changing architectures as it
+also selects the resource compiler and target search path.
+
 Usage
 -----
 
