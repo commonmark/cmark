@@ -115,10 +115,14 @@ lint: $(BUILDDIR)
 	done ; \
 	exit $$errs
 
+# Only pass explicit overrides. Make may supply native CC and CXX defaults.
 mingw:
 	cmake \
 	    -S . -B $(MINGW_BUILDDIR) -G "$(GENERATOR)" \
 	    -DCMAKE_TOOLCHAIN_FILE=toolchain-mingw32.cmake \
+	    $(if $(filter command line,$(origin HOST)),-DMINGW_HOST="$(HOST)") \
+	    $(if $(filter command line,$(origin CC)),-DCMAKE_C_COMPILER="$(CC)") \
+	    $(if $(filter command line,$(origin CXX)),-DCMAKE_CXX_COMPILER="$(CXX)") \
 	    -DCMAKE_INSTALL_PREFIX=$(MINGW_INSTALLDIR)
 	cmake --build $(MINGW_BUILDDIR)
 	cmake --install $(MINGW_BUILDDIR)
