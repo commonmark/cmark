@@ -143,9 +143,10 @@ The binaries will be in `build-mingw/windows/bin`.
 
 The default tool prefix is `i686-w64-mingw32`. To build for 64-bit
 Windows, pass `HOST` and use a fresh build directory so CMake won't
-reuse the cached compilers.
+reuse the cached compilers. Set `MINGW_INSTALLDIR` (default `windows`)
+as well if you want to keep both installs separate:
 
-    make mingw HOST=x86_64-w64-mingw32 MINGW_BUILDDIR=build-mingw64
+    make mingw HOST=x86_64-w64-mingw32 MINGW_BUILDDIR=build-mingw64 MINGW_INSTALLDIR=windows-root64
 
 You can also pass `CC` and `CXX` on the make command line to select
 different compiler names. Set `HOST` when changing architectures as it
