@@ -151,6 +151,39 @@ static bool is_autolink(cmark_node *node) {
          strcmp((const char *)url, (char *)link_text->data) == 0;
 }
 
+static bool is_ascii_boundary(unsigned char c) {
+  return cmark_isspace(c) || cmark_ispunct(c);
+}
+
+// Asterisks can delimit emphasis inside a word, but underscores cannot.
+// For _a*b*c_, reserve the asterisks for the inner span.
+static bool use_outer_underscores(cmark_node *node) {
+  cmark_node *prev = node->prev, *next = node->next;
+  if (!cmark_node_is_block(node->parent) || !node->first_child ||
+      node->first_child->type != CMARK_NODE_TEXT ||
+      node->last_child->type != CMARK_NODE_TEXT) {
+    return false;
+  }
+  if ((prev && (prev->type != CMARK_NODE_TEXT || !prev->len ||
+                !is_ascii_boundary(prev->data[prev->len - 1]))) ||
+      (next && (next->type != CMARK_NODE_TEXT || !next->len ||
+                !is_ascii_boundary(next->data[0])))) {
+    return false;
+  }
+  for (cmark_node *child = node->first_child->next; child && child->next;
+       child = child->next) {
+    prev = child->prev;
+    next = child->next;
+    if (child->type == CMARK_NODE_EMPH && prev->type == CMARK_NODE_TEXT &&
+        next->type == CMARK_NODE_TEXT && prev->len && next->len &&
+        !is_ascii_boundary(prev->data[prev->len - 1]) &&
+        !is_ascii_boundary(next->data[0])) {
+      return true;
+    }
+  }
+  return false;
+}
+
 static int S_render_node(cmark_renderer *renderer, cmark_node *node,
                          cmark_event_type ev_type, int options) {
   cmark_node *tmp;
@@ -164,7 +197,6 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node,
   char fencechar[2] = {'\0', '\0'};
   size_t code_len;
   char listmarker[LISTMARKER_SIZE];
-  const char *emph_delim;
   bool first_in_list_item;
   bufsize_t marker_width;
   bool has_nonspace;
@@ -400,18 +432,13 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node,
     break;
 
   case CMARK_NODE_EMPH:
-    // If we have EMPH(EMPH(x)), we need to use *_x_*
-    // because **x** is STRONG(x):
-    if (node->parent && node->parent->type == CMARK_NODE_EMPH &&
-        node->next == NULL && node->prev == NULL) {
-      emph_delim = "_";
+    // A sole emphasized child also needs a different marker from its parent.
+    if ((node->parent && node->parent->type == CMARK_NODE_EMPH &&
+         node->next == NULL && node->prev == NULL) ||
+        use_outer_underscores(node)) {
+      LIT("_");
     } else {
-      emph_delim = "*";
-    }
-    if (entering) {
-      LIT(emph_delim);
-    } else {
-      LIT(emph_delim);
+      LIT("*");
     }
     break;
 

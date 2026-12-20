@@ -875,6 +875,20 @@ static void render_commonmark(test_batch_runner *runner) {
   free(commonmark);
   cmark_node_free(tab_url_doc);
 
+  static const char nested_emph[] = "_a*b*c_\n\nbefore _a*b*c_ after\n\n"
+                                    "(_a*b*c_)\n\nx*a(*b*)c*z";
+  cmark_node *nested_emph_doc = cmark_parse_document(
+      nested_emph, sizeof(nested_emph) - 1, CMARK_OPT_DEFAULT);
+  commonmark = cmark_render_commonmark(nested_emph_doc, CMARK_OPT_DEFAULT, 0);
+  test_md_to_html(runner, commonmark,
+                  "<p><em>a<em>b</em>c</em></p>\n"
+                  "<p>before <em>a<em>b</em>c</em> after</p>\n"
+                  "<p>(<em>a<em>b</em>c</em>)</p>\n"
+                  "<p>x<em>a(<em>b</em>)c</em>z</p>\n",
+                  "round-trip intraword emphasis inside emphasis");
+  free(commonmark);
+  cmark_node_free(nested_emph_doc);
+
   cmark_node_free(text);
   cmark_node_free(doc);
 }
