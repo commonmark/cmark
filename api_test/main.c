@@ -1380,12 +1380,41 @@ static void source_pos_after_reference_definitions(test_batch_runner *runner) {
   cmark_node_free(doc);
 }
 
+static void clone_node(test_batch_runner *runner) {
+  static const char markdown[] =
+      "before\n\n> [**link**](url \"title\") and ![image](img)\n"
+      ">\n> ```lang\n> code\n> ```\n\nafter\n";
+  cmark_node *doc = cmark_parse_document(markdown, sizeof(markdown) - 1, 0);
+  cmark_node *quote = cmark_node_next(cmark_node_first_child(doc));
+  cmark_node *custom = cmark_node_new(CMARK_NODE_CUSTOM_BLOCK);
+  cmark_node_set_on_enter(custom, "<start>");
+  cmark_node_set_on_exit(custom, "<end>");
+  cmark_node_append_child(quote, custom);
+  cmark_node_set_user_data(custom, runner);
+  char *expected = cmark_render_xml(quote, CMARK_OPT_SOURCEPOS);
+  cmark_node *copy = cmark_node_clone(quote);
+  OK(runner, !cmark_node_parent(copy) && !cmark_node_previous(copy) &&
+                 !cmark_node_next(copy), "clone is detached");
+  OK(runner, !cmark_node_get_user_data(cmark_node_last_child(copy)),
+     "clone does not share user data");
+  cmark_node_free(doc);
+
+  char *actual = cmark_render_xml(copy, CMARK_OPT_SOURCEPOS);
+  STR_EQ(runner, actual, expected, "clone preserves contents and positions");
+  INT_EQ(runner, cmark_node_check(copy, stderr), 0, "clone links");
+  free(expected);
+  free(actual);
+  cmark_node_free(copy);
+  OK(runner, !cmark_node_clone(NULL), "clone NULL");
+}
+
 int main(void) {
   int retval;
   test_batch_runner *runner = test_batch_runner_new();
 
   version(runner);
   constructor(runner);
+  clone_node(runner);
   classifiers(runner);
   accessors(runner);
   free_parent(runner);
