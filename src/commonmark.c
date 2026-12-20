@@ -93,8 +93,8 @@ static int longest_char_sequence(const char *code, char c) {
 }
 
 static int shortest_unused_backtick_sequence(const char *code) {
-  // note: if the shortest sequence is >= 32, this returns 32
-  // so as not to overflow the bit array.
+  // note: runs of 32 or more are not tracked in the bit array, so if every
+  // length from 1 to 31 is taken we fall back to the longest run plus one.
   uint32_t used = 1;
   int current = 0;
   size_t i = 0;
@@ -115,6 +115,10 @@ static int shortest_unused_backtick_sequence(const char *code) {
   while (i < 32 && used & 1) {
     used = used >> 1;
     i++;
+  }
+  if (i == 32) {
+    // The code may hold a run of exactly 32, which would close the delimiter.
+    return longest_char_sequence(code, '`') + 1;
   }
   return (int)i;
 }
