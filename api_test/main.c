@@ -762,6 +762,17 @@ static void render_latex(test_batch_runner *runner) {
          "enumerate counter ignores bullet list nesting");
   free(latex);
   cmark_node_free(nested_doc);
+
+  // Level 6 headings are valid (cmark_node_set_heading_level allows
+  // 1-6) and must not render as a bare "{...}" group.
+  static const char heading[] = "###### Six\n";
+  cmark_node *heading_doc =
+      cmark_parse_document(heading, sizeof(heading) - 1, CMARK_OPT_DEFAULT);
+  latex = cmark_render_latex(heading_doc, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, latex, "\\subparagraph{Six}\n",
+         "render level 6 heading");
+  free(latex);
+  cmark_node_free(heading_doc);
 }
 
 static void render_commonmark(test_batch_runner *runner) {

@@ -304,6 +304,9 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node,
         LIT("\\paragraph");
         break;
       case 5:
+      case 6:
+        // LaTeX has no sixth heading level below \section, so
+        // level 6 headings use \subparagraph like level 5.
         LIT("\\subparagraph");
         break;
       }
