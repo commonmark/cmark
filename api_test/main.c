@@ -464,6 +464,14 @@ void hierarchy(test_batch_runner *runner) {
      "adding a node as child of itself fails");
   OK(runner, !cmark_node_append_child(bquote3, bquote1),
      "adding a parent as child fails");
+  OK(runner, !cmark_node_insert_before(bquote3, bquote3),
+     "inserting a node before itself fails");
+  OK(runner, !cmark_node_insert_after(bquote3, bquote3),
+     "inserting a node after itself fails");
+  OK(runner, !cmark_node_replace(bquote3, bquote3),
+     "replacing a node with itself fails");
+  INT_EQ(runner, cmark_node_check(bquote1, NULL), 0,
+         "self-insert attempts leave tree consistent");
 
   cmark_node_free(bquote1);
 

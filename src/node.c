@@ -701,7 +701,7 @@ void cmark_node_unlink(cmark_node *node) {
 }
 
 int cmark_node_insert_before(cmark_node *node, cmark_node *sibling) {
-  if (node == NULL || sibling == NULL) {
+  if (node == NULL || sibling == NULL || node == sibling) {
     return 0;
   }
 
@@ -734,7 +734,7 @@ int cmark_node_insert_before(cmark_node *node, cmark_node *sibling) {
 }
 
 int cmark_node_insert_after(cmark_node *node, cmark_node *sibling) {
-  if (node == NULL || sibling == NULL) {
+  if (node == NULL || sibling == NULL || node == sibling) {
     return 0;
   }
 
