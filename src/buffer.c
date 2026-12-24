@@ -32,8 +32,8 @@ void cmark_strbuf_init(cmark_mem *mem, cmark_strbuf *buf,
 
 static inline void S_strbuf_grow_by(cmark_strbuf *buf, ptrdiff_t add) {
   // The sum must not wrap around to a negative target size, which would skip
-  // the growth. INT32_MAX exceeds the limit in cmark_strbuf_grow.
-  cmark_strbuf_grow(buf, add > INT32_MAX - buf->size ? INT32_MAX
+  // the growth. BUFSIZE_MAX exceeds the limit in cmark_strbuf_grow.
+  cmark_strbuf_grow(buf, add > BUFSIZE_MAX - buf->size ? BUFSIZE_MAX
                                                      : buf->size + add);
 }
 
@@ -43,10 +43,10 @@ void cmark_strbuf_grow(cmark_strbuf *buf, ptrdiff_t target_size) {
   if (target_size < buf->asize)
     return;
 
-  if (target_size > INT32_MAX / 2) {
+  if (target_size > BUFSIZE_MAX / 2) {
     fprintf(stderr,
       "[cmark] cmark_strbuf_grow requests buffer with size > %d, aborting\n",
-         (INT32_MAX / 2));
+         (BUFSIZE_MAX / 2));
     abort();
   }
 
