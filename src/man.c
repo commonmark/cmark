@@ -17,6 +17,22 @@
 #define LIST_NUMBER_SIZE 20
 
 // Functions to convert cmark_nodes to groff man strings.
+// groff treats '.' and '\'' as control characters in column 1. begin_line
+// covers breaks inserted by the renderer, but a newline inside a text,
+// code, or URL string is written without updating that flag.
+static bool S_at_line_start(cmark_renderer *renderer) {
+  unsigned char prev;
+
+  if (renderer->begin_line) {
+    return true;
+  }
+  if (renderer->buffer->size <= 0) {
+    return false;
+  }
+  prev = renderer->buffer->ptr[renderer->buffer->size - 1];
+  return prev == '\n' || prev == '\r';
+}
+
 static void S_outc(cmark_renderer *renderer, cmark_escaping escape, int32_t c,
                    unsigned char nextc) {
   (void)(nextc);
@@ -28,14 +44,14 @@ static void S_outc(cmark_renderer *renderer, cmark_escaping escape, int32_t c,
 
   switch (c) {
   case 46:
-    if (renderer->begin_line) {
+    if (S_at_line_start(renderer)) {
       cmark_render_ascii(renderer, "\\&.");
     } else {
       cmark_render_code_point(renderer, c);
     }
     break;
   case 39:
-    if (renderer->begin_line) {
+    if (S_at_line_start(renderer)) {
       cmark_render_ascii(renderer, "\\&'");
     } else {
       cmark_render_code_point(renderer, c);
@@ -81,6 +97,8 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node,
 
   // avoid unused parameter error:
   (void)(options);
+
+  renderer->escape_line_start = true;
 
   // indent inside nested lists
   if (renderer->block_number_in_list_item &&

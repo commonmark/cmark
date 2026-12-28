@@ -124,8 +124,17 @@ static void S_out(cmark_renderer *renderer, const char *source, bool wrap,
       cmark_strbuf_putc(renderer->buffer, '\n');
       cmark_strbuf_put(renderer->buffer, renderer->prefix->ptr,
                        renderer->prefix->size);
+      // A wrap can move '.' or '\'' to the start of the next line. groff
+      // treats those as control characters, so the man renderer asks for
+      // the same leading escape used elsewhere.
+      if (renderer->escape_line_start && remainder_len > 0 &&
+          (remainder[0] == '.' || remainder[0] == '\'')) {
+        cmark_strbuf_puts(renderer->buffer, "\\&");
+        renderer->column = renderer->prefix->size + remainder_len + 2;
+      } else {
+        renderer->column = renderer->prefix->size + remainder_len;
+      }
       cmark_strbuf_put(renderer->buffer, remainder, remainder_len);
-      renderer->column = renderer->prefix->size + remainder_len;
       renderer->mem->free(remainder);
       renderer->last_breakable = 0;
       renderer->begin_line = false;
@@ -166,7 +175,8 @@ char *cmark_render(cmark_node *root, int options, int width,
                              mem,    &buf,    &pref,      0,      width,
                              0,      0,       true,       true,   false,
                              false,  NULL,
-                             outc,   S_cr,    S_blankline, S_out};
+                             outc,   S_cr,    S_blankline, S_out,
+                             false};
 
   while ((ev_type = cmark_iter_next(iter)) != CMARK_EVENT_DONE) {
     cur = cmark_iter_get_node(iter);
