@@ -66,7 +66,7 @@ There are also libraries that wrap `libcmark` for
 Installing
 ----------
 
-Building the C program (`cmark`) and shared library (`libcmark`)
+Building the C program (`cmark`) and library (`libcmark`)
 requires [cmake].  If you modify `scanners.re`, then you will also
 need [re2c] \(>= 0.14.2\), which is used to generate `scanners.c` from
 `scanners.re`.  We have included a pre-generated `scanners.c` in
@@ -93,6 +93,15 @@ Or, to create Xcode project files on OSX:
 
     cmake -S . -B build -G Xcode
     open build/cmark.xcodeproj
+
+When run directly, [cmake] builds a static library by default.  The
+GNU Makefile selects a shared library for a fresh build.  To build
+both versions of `libcmark`, use separate build directories:
+
+    cmake -S . -B build-static -DBUILD_SHARED_LIBS=OFF
+    cmake --build build-static --target cmark
+    cmake -S . -B build-shared -DBUILD_SHARED_LIBS=ON
+    cmake --build build-shared --target cmark
 
 The GNU Makefile also provides a few other targets for developers.
 To run a benchmark:
