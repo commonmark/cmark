@@ -803,6 +803,21 @@ static void render_commonmark(test_batch_runner *runner) {
   STR_EQ(runner, commonmark, "Hi", "render single inline node");
   free(commonmark);
 
+  // An item that was unlinked from its list has no parent.
+  static const char nested_list[] = "- a\n"
+                                    "  - b\n";
+  cmark_node *nested_list_doc = cmark_parse_document(
+      nested_list, sizeof(nested_list) - 1, CMARK_OPT_DEFAULT);
+  cmark_node *item =
+      cmark_node_first_child(cmark_node_first_child(nested_list_doc));
+  cmark_node_unlink(item);
+  commonmark = cmark_render_commonmark(item, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, commonmark, "0.  a\n    \n    - b\n",
+         "render list item without a list");
+  free(commonmark);
+  cmark_node_free(item);
+  cmark_node_free(nested_list_doc);
+
   static const char empty_item[] = "> - a\n"
                                    "> -\n"
                                    "> - b\n";

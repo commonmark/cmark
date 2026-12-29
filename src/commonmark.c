@@ -176,14 +176,15 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node,
   // a following list.
   if (entering) {
     if (node->parent && node->parent->type == CMARK_NODE_ITEM) {
-      renderer->in_tight_list_item = node->parent->parent->as.list.tight;
+      renderer->in_tight_list_item =
+        cmark_node_get_list_tight(node->parent->parent);
     }
   } else {
     if (node->type == CMARK_NODE_LIST) {
       renderer->in_tight_list_item =
         node->parent &&
         node->parent->type == CMARK_NODE_ITEM &&
-        node->parent->parent->as.list.tight;
+        cmark_node_get_list_tight(node->parent->parent);
     }
   }
 
