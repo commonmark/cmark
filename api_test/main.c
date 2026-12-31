@@ -1064,6 +1064,25 @@ static void test_safe(test_batch_runner *runner) {
                        "/></p>\n",
          "input with raw HTML and dangerous links");
   free(html);
+
+  // The data: exception covers only the exact image media types
+  // image/png, image/gif, image/jpeg and image/webp.  A media type
+  // that merely begins with one of those names must be scrubbed.
+  test_md_to_html(runner, "[a](data:image/png;base64,iVBORw0KGgo=)\n",
+                  "<p><a href=\"data:image/png;base64,iVBORw0KGgo=\">a</a>"
+                  "</p>\n",
+                  "data:image/png link is allowed");
+  test_md_to_html(runner,
+                  "[b](data:image/pngx;base64,"
+                  "PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==)\n",
+                  "<p><a href=\"\">b</a></p>\n",
+                  "data:image/pngx link is scrubbed");
+  test_md_to_html(runner, "![c](data:image/webp,AAAA)\n",
+                  "<p><img src=\"data:image/webp,AAAA\" alt=\"c\" /></p>\n",
+                  "data:image/webp image is allowed");
+  test_md_to_html(runner, "![d](data:image/webp+xml,AAAA)\n",
+                  "<p><img src=\"\" alt=\"d\" /></p>\n",
+                  "data:image/webp+xml image is scrubbed");
 }
 
 static void test_md_to_html(test_batch_runner *runner, const char *markdown,

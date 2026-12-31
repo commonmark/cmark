@@ -325,7 +325,7 @@ bufsize_t _scan_dangerous_url(const unsigned char *p)
   const unsigned char *marker = NULL;
   const unsigned char *start = p;
 /*!re2c
-  'data:image/' ('png'|'gif'|'jpeg'|'webp') { return 0; }
+  'data:image/' ('png'|'gif'|'jpeg'|'webp') [ \t]* [;,] { return 0; }
   'javascript:' | 'vbscript:' | 'file:' | 'data:' { return (bufsize_t)(p - start); }
   * { return 0; }
 */

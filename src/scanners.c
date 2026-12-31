@@ -9249,10 +9249,16 @@ bufsize_t _scan_dangerous_url(const unsigned char *p) {
       goto yy553;
     goto yy522;
   yy552:
-    ++p;
-    {
+    yych = *++p;
+    if (yych == ' ' || yych == '\t') {
+      do {
+        yych = *++p;
+      } while (yych == ' ' || yych == '\t');
+    }
+    if (yych == ';' || yych == ',') {
       return 0;
     }
+    goto yy522;
   yy553:
     yych = *++p;
     if (yych == 'P')
