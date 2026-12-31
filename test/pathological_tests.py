@@ -86,6 +86,9 @@ pathological = {
     "backticks":
                  ("".join(map(lambda x: ("e" + "`" * x), range(1,2500))),
                   re.compile("^<p>[e`]*</p>\n$")),
+    "backticks after cached scan":
+                 ("``` " + "`x` " * 100000 + "\\`` " * 100000,
+                  re.compile("^<p>``` (<code>x</code> ){100000}(`` ){99999}``</p>\n$")),
     "unclosed links A":
                  ("[a](<b" * 30000,
                   re.compile(r"(\[a]\(&lt;b){30000}")),
