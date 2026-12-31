@@ -111,7 +111,8 @@ void cmark_consolidate_text_nodes(cmark_node *root) {
         cmark_node_free(tmp);
         tmp = next;
       }
-      iter->mem->free(cur->data);
+      if (cur->data != cur->as.literal)
+        iter->mem->free(cur->data);
       cur->len = buf.size;
       cur->data = cmark_strbuf_detach(&buf);
     }
