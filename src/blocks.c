@@ -297,9 +297,13 @@ static cmark_node *finalize(cmark_parser *parser, cmark_node *b) {
     if (!has_content) {
       // remove blank node (former reference def), but remember that
       // the enclosing list item had content
-      if (S_type(parent) == CMARK_NODE_ITEM)
+      if (parent && S_type(parent) == CMARK_NODE_ITEM)
         parent->flags |= CMARK_NODE__ITEM_HAD_CONTENT;
-      cmark_node_free(b);
+      // The root node must survive parsing: callers own it and
+      // finalize_document continues to use parser->root.
+      if (b != parser->root) {
+        cmark_node_free(b);
+      }
     } else {
       b->len = node_content->size;
       b->data = cmark_strbuf_detach(node_content);

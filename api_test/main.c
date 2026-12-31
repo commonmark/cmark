@@ -1101,6 +1101,44 @@ static void test_feed_empty_chunk(test_batch_runner *runner) {
   cmark_node_free(document);
 }
 
+static void test_parse_into_paragraph_root(test_batch_runner *runner) {
+  // A paragraph used as the parser root must survive finalization, even
+  // when the input contains no content (or only reference definitions).
+  cmark_node *root = cmark_node_new(CMARK_NODE_PARAGRAPH);
+  cmark_parser *parser = cmark_parser_new_with_mem_into_root(
+      CMARK_OPT_DEFAULT, cmark_get_default_mem_allocator(), root);
+  cmark_node *result = cmark_parser_finish(parser);
+  OK(runner, result == root, "empty input keeps unattached paragraph root");
+  cmark_parser_free(parser);
+  cmark_node_free(root);
+
+  cmark_node *doc = cmark_node_new(CMARK_NODE_DOCUMENT);
+  cmark_node *para = cmark_node_new(CMARK_NODE_PARAGRAPH);
+  OK(runner, cmark_node_append_child(doc, para), "append paragraph root");
+  parser = cmark_parser_new_with_mem_into_root(
+      CMARK_OPT_DEFAULT, cmark_get_default_mem_allocator(), para);
+  static const char ref_only[] = "[ref]: /url\n";
+  cmark_parser_feed(parser, ref_only, sizeof(ref_only) - 1);
+  result = cmark_parser_finish(parser);
+  OK(runner, result == para, "reference-only input keeps paragraph root");
+  OK(runner, cmark_node_parent(para) == doc, "paragraph root stays attached");
+  cmark_parser_free(parser);
+  cmark_node_free(doc);
+
+  root = cmark_node_new(CMARK_NODE_PARAGRAPH);
+  parser = cmark_parser_new_with_mem_into_root(
+      CMARK_OPT_DEFAULT, cmark_get_default_mem_allocator(), root);
+  static const char text[] = "Hello *world*\n";
+  cmark_parser_feed(parser, text, sizeof(text) - 1);
+  result = cmark_parser_finish(parser);
+  char *html = cmark_render_html(result, CMARK_OPT_DEFAULT);
+  STR_EQ(runner, html, "<p>Hello <em>world</em></p>\n",
+         "paragraph root parses inline content");
+  free(html);
+  cmark_parser_free(parser);
+  cmark_node_free(root);
+}
+
 static void test_long_code_fence(test_batch_runner *runner) {
   // A closing fence must be at least as long as the opening fence, even
   // when the opening fence is longer than 255 characters.
@@ -1423,6 +1461,7 @@ int main(void) {
   test_safe(runner);
   test_feed_across_line_ending(runner);
   test_feed_empty_chunk(runner);
+  test_parse_into_paragraph_root(runner);
   test_long_code_fence(runner);
   sub_document(runner);
   source_pos(runner);
