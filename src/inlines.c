@@ -67,6 +67,7 @@ typedef struct {
   delimiter *last_quote;
   bracket *last_bracket;
   bufsize_t backticks[MAXBACKTICKS + 1];
+  bool backticks_initialized;
   bool scanned_for_backticks;
   bool no_link_openers;
 } subject;
@@ -192,7 +193,6 @@ static inline cmark_node *make_autolink(subject *subj, int start_column,
 
 static void subject_from_buf(cmark_mem *mem, int line_number, int block_offset, subject *e,
                              cmark_chunk *chunk, cmark_reference_map *refmap) {
-  int i;
   e->mem = mem;
   e->input = *chunk;
   e->flags = 0;
@@ -204,9 +204,7 @@ static void subject_from_buf(cmark_mem *mem, int line_number, int block_offset, 
   e->last_delim = NULL;
   e->last_quote = NULL;
   e->last_bracket = NULL;
-  for (i = 0; i <= MAXBACKTICKS; i++) {
-    e->backticks[i] = 0;
-  }
+  e->backticks_initialized = false;
   e->scanned_for_backticks = false;
   e->no_link_openers = true;
 }
@@ -321,6 +319,11 @@ static bufsize_t scan_to_closing_backticks(subject *subj,
   if (openticklength > MAXBACKTICKS) {
     // we limit backtick string length because of the array subj->backticks:
     return 0;
+  }
+  // Most subjects never need the backtick cache.
+  if (!subj->backticks_initialized) {
+    memset(subj->backticks, 0, sizeof(subj->backticks));
+    subj->backticks_initialized = true;
   }
   if (subj->scanned_for_backticks &&
       subj->backticks[openticklength] <= subj->pos) {

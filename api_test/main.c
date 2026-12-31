@@ -1395,6 +1395,13 @@ static void source_pos_after_reference_definitions(test_batch_runner *runner) {
   cmark_node_free(doc);
 }
 
+static void backtick_cache(test_batch_runner *runner) {
+  test_md_to_html(runner, "a `b` c ``d\n\nplain\n\n``e``",
+                  "<p>a <code>b</code> c ``d</p>\n"
+                  "<p>plain</p>\n<p><code>e</code></p>\n",
+                  "backtick cache is local to each paragraph");
+}
+
 int main(void) {
   int retval;
   test_batch_runner *runner = test_batch_runner_new();
@@ -1403,6 +1410,7 @@ int main(void) {
   constructor(runner);
   classifiers(runner);
   accessors(runner);
+  backtick_cache(runner);
   free_parent(runner);
   node_check(runner);
   iterator(runner);
