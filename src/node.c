@@ -117,6 +117,75 @@ cmark_node *cmark_node_new(cmark_node_type type) {
   return cmark_node_new_with_mem(type, &DEFAULT_MEM_ALLOCATOR);
 }
 
+static unsigned char *S_clone_string(cmark_mem *mem, const unsigned char *s) {
+  if (!s) {
+    return NULL;
+  }
+  size_t size = strlen((const char *)s) + 1;
+  unsigned char *copy = (unsigned char *)mem->calloc(size, 1);
+  memcpy(copy, s, size);
+  return copy;
+}
+
+static cmark_node *S_clone_node(cmark_node *node) {
+  cmark_mem *mem = node->mem;
+  cmark_node *copy = (cmark_node *)mem->calloc(1, sizeof(*copy));
+  *copy = *node;
+  copy->parent = copy->next = copy->prev = NULL;
+  copy->first_child = copy->last_child = NULL;
+  copy->user_data = NULL;
+
+  if (node->data) {
+    copy->data = (unsigned char *)mem->calloc((size_t)node->len + 1, 1);
+    memcpy(copy->data, node->data, node->len);
+  }
+  switch (node->type) {
+  case CMARK_NODE_CODE_BLOCK:
+    copy->as.code.info = S_clone_string(mem, node->as.code.info);
+    break;
+  case CMARK_NODE_LINK:
+  case CMARK_NODE_IMAGE:
+    copy->as.link.url = S_clone_string(mem, node->as.link.url);
+    copy->as.link.title = S_clone_string(mem, node->as.link.title);
+    break;
+  case CMARK_NODE_CUSTOM_BLOCK:
+  case CMARK_NODE_CUSTOM_INLINE:
+    copy->as.custom.on_enter = S_clone_string(mem, node->as.custom.on_enter);
+    copy->as.custom.on_exit = S_clone_string(mem, node->as.custom.on_exit);
+    break;
+  }
+  return copy;
+}
+
+cmark_node *cmark_node_clone(cmark_node *node) {
+  if (!node) {
+    return NULL;
+  }
+  cmark_node *root = S_clone_node(node);
+  cmark_node *copy = root;
+  cmark_node *cur = node;
+
+  // Walk both trees in parallel without recursing on deeply nested input.
+  for (;;) {
+    if (cur->first_child) {
+      cur = cur->first_child;
+    } else {
+      while (cur != node && !cur->next) {
+        cur = cur->parent;
+        copy = copy->parent;
+      }
+      if (cur == node) {
+        return root;
+      }
+      cur = cur->next;
+      copy = copy->parent;
+    }
+    cmark_node *child = S_clone_node(cur);
+    cmark_node_append_child(copy, child);
+    copy = child;
+  }
+}
+
 // Free a cmark_node list and any children.
 static void S_free_nodes(cmark_node *e) {
   cmark_mem *mem = e->mem;

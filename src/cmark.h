@@ -151,6 +151,13 @@ CMARK_EXPORT cmark_node *cmark_node_new(cmark_node_type type);
 CMARK_EXPORT cmark_node *cmark_node_new_with_mem(cmark_node_type type,
                                                  cmark_mem *mem);
 
+/** Returns an independent copy of 'node' and its descendants, or NULL
+ * for a NULL argument. The copy uses the original allocator and retains
+ * source positions, but has no parent or siblings. User data is not copied.
+ * Free the copy with 'cmark_node_free'.
+ */
+CMARK_EXPORT cmark_node *cmark_node_clone(cmark_node *node);
+
 /** Frees the memory allocated for a node and any children.
  */
 CMARK_EXPORT void cmark_node_free(cmark_node *node);

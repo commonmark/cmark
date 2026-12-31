@@ -176,6 +176,15 @@ allocator used to allocate the node. Note: be sure to use the same
 allocator for every node in a tree, or bad things can happen.
 
 .PP
+\fIcmark_node *\f[] \fBcmark_node_clone\f[](\fIcmark_node *node\f[])
+
+.PP
+Returns an independent copy of \f[I]node\f[] and its descendants, or NULL
+for a NULL argument. The copy uses the original allocator and retains
+source positions, but has no parent or siblings. User data is not copied.
+Free the copy with \f[I]cmark_node_free\f[].
+
+.PP
 \fIvoid\f[] \fBcmark_node_free\f[](\fIcmark_node *node\f[])
 
 .PP
