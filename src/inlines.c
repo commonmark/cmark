@@ -108,7 +108,10 @@ static inline cmark_node *make_simple(cmark_mem *mem, cmark_node_type t) {
 
 static cmark_node *make_str(subject *subj, int sc, int ec, cmark_chunk s) {
   cmark_node *e = make_literal(subj, CMARK_NODE_TEXT, sc, ec);
-  e->data = (unsigned char *)subj->mem->realloc(NULL, s.len + 1);
+  if (s.len < (bufsize_t)sizeof(e->as.literal))
+    e->data = e->as.literal;
+  else
+    e->data = (unsigned char *)subj->mem->realloc(NULL, s.len + 1);
   if (s.data != NULL) {
     memcpy(e->data, s.data, s.len);
   }

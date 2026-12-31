@@ -1402,6 +1402,30 @@ static void backtick_cache(test_batch_runner *runner) {
                   "backtick cache is local to each paragraph");
 }
 
+static void short_text(test_batch_runner *runner) {
+  const char *md = "123456789abcdef";
+  cmark_node *doc = cmark_parse_document(md, strlen(md), CMARK_OPT_DEFAULT);
+  cmark_node *p = cmark_node_first_child(doc);
+  cmark_node *text = cmark_node_first_child(p);
+  const char *literal = cmark_node_get_literal(text);
+
+  STR_EQ(runner, literal, md, "15-byte text");
+  OK(runner, cmark_node_set_literal(text, literal + 1), "set text from suffix");
+  STR_EQ(runner, cmark_node_get_literal(text), "23456789abcdef", "suffix");
+  OK(runner, cmark_node_set_literal(text, "123456789abcdefg"), "grow text");
+  STR_EQ(runner, cmark_node_get_literal(text), "123456789abcdefg", "grown text");
+  cmark_node_free(doc);
+
+  md = "a*b*c";
+  doc = cmark_parse_document(md, strlen(md), CMARK_OPT_DEFAULT);
+  p = cmark_node_first_child(doc);
+  text = cmark_node_first_child(p);
+  cmark_node_free(cmark_node_next(text)); // remove the emphasis
+  cmark_consolidate_text_nodes(p);
+  STR_EQ(runner, cmark_node_get_literal(text), "ac", "merge short text nodes");
+  cmark_node_free(doc);
+}
+
 int main(void) {
   int retval;
   test_batch_runner *runner = test_batch_runner_new();
@@ -1411,6 +1435,7 @@ int main(void) {
   classifiers(runner);
   accessors(runner);
   backtick_cache(runner);
+  short_text(runner);
   free_parent(runner);
   node_check(runner);
   iterator(runner);

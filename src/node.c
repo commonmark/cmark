@@ -128,6 +128,9 @@ static void S_free_nodes(cmark_node *e) {
       mem->free(e->as.code.info);
       break;
     case CMARK_NODE_TEXT:
+      if (e->data != e->as.literal)
+        mem->free(e->data);
+      break;
     case CMARK_NODE_HTML_INLINE:
     case CMARK_NODE_CODE:
     case CMARK_NODE_HTML_BLOCK:
@@ -331,6 +334,9 @@ int cmark_node_set_literal(cmark_node *node, const char *content) {
   case CMARK_NODE_HTML_INLINE:
   case CMARK_NODE_CODE:
   case CMARK_NODE_CODE_BLOCK:
+    // The old text stays valid even if content points into it.
+    if (node->type == CMARK_NODE_TEXT && node->data == node->as.literal)
+      node->data = NULL;
     node->len = cmark_set_cstr(node->mem, &node->data, content);
     return 1;
 

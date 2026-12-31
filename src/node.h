@@ -82,6 +82,8 @@ struct cmark_node {
     cmark_link link;
     cmark_custom custom;
     int html_block_type;
+    // Only CMARK_NODE_TEXT may store its data here.
+    unsigned char literal[16];
   } as;
 };
 
