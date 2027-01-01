@@ -824,18 +824,18 @@ static bool parse_node_item_prefix(cmark_parser *parser, cmark_chunk *input,
                                    cmark_node *container) {
   bool res = false;
 
-  if (parser->indent >=
-      container->as.list.marker_offset + container->as.list.padding) {
+  if (parser->blank && container->first_child == NULL &&
+      !(container->flags & CMARK_NODE__ITEM_HAD_CONTENT)) {
+    // if the list item has never had any content, then the opening
+    // line of the list item was blank after the list marker; in this
+    // case, we are done with the list item, even if this line is indented.
+  } else if (parser->indent >=
+             container->as.list.marker_offset + container->as.list.padding) {
     S_advance_offset(parser, input, container->as.list.marker_offset +
                                         container->as.list.padding,
                      true);
     res = true;
-  } else if (parser->blank &&
-             (container->first_child != NULL ||
-              (container->flags & CMARK_NODE__ITEM_HAD_CONTENT))) {
-    // if the list item has never had any content, then the opening
-    // line of the list item was blank after the list marker; in this
-    // case, we are done with the list item.
+  } else if (parser->blank) {
     S_advance_offset(parser, input, parser->first_nonspace - parser->offset,
                      false);
     res = true;
