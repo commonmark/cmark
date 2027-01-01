@@ -692,6 +692,44 @@ static void render_man(test_batch_runner *runner) {
          "render consecutive hard line breaks");
   free(man);
   cmark_node_free(doc);
+
+  // A newline inside a code block, decoded entity, or wrapped line can put
+  // '.' or '\'' in column 1. Those must be escaped so groff does not treat
+  // the line as a request.
+  static const char code_dot[] = "```\nfoo\n.bar\n'baz\n```\n";
+  doc = cmark_parse_document(code_dot, sizeof(code_dot) - 1, CMARK_OPT_DEFAULT);
+  man = cmark_render_man(doc, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, man,
+         ".IP\n.nf\n\\f[CR]\nfoo\n\\&.bar\n\\&'baz\n\\f[]\n.fi\n",
+         "escape leading . and ' on later code-block lines");
+  free(man);
+  cmark_node_free(doc);
+
+  static const char entity_dot[] = "hello&#10;.bar&#10;'baz\n";
+  doc = cmark_parse_document(entity_dot, sizeof(entity_dot) - 1,
+                             CMARK_OPT_DEFAULT);
+  man = cmark_render_man(doc, CMARK_OPT_DEFAULT, 0);
+  STR_EQ(runner, man, ".PP\nhello\n\\&.bar\n\\&'baz\n",
+         "escape leading . and ' after a decoded newline");
+  free(man);
+  cmark_node_free(doc);
+
+  static const char wrap_dot[] = "hello world .foo bar baz\n";
+  doc = cmark_parse_document(wrap_dot, sizeof(wrap_dot) - 1, CMARK_OPT_DEFAULT);
+  man = cmark_render_man(doc, CMARK_OPT_DEFAULT, 12);
+  STR_EQ(runner, man, ".PP\nhello world\n\\&.foo bar\nbaz\n",
+         "escape leading . after a wrapped line");
+  free(man);
+  cmark_node_free(doc);
+
+  static const char wrap_apos[] = "hello world 'foo\n";
+  doc = cmark_parse_document(wrap_apos, sizeof(wrap_apos) - 1,
+                             CMARK_OPT_DEFAULT);
+  man = cmark_render_man(doc, CMARK_OPT_DEFAULT, 12);
+  STR_EQ(runner, man, ".PP\nhello world\n\\&'foo\n",
+         "escape leading ' after a wrapped line");
+  free(man);
+  cmark_node_free(doc);
 }
 
 static void render_latex(test_batch_runner *runner) {

@@ -35,6 +35,7 @@ struct cmark_renderer {
   void (*cr)(struct cmark_renderer *);
   void (*blankline)(struct cmark_renderer *);
   void (*out)(struct cmark_renderer *, const char *, bool, cmark_escaping);
+  bool escape_line_start;
 };
 
 typedef struct cmark_renderer cmark_renderer;
