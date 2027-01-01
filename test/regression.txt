@@ -429,3 +429,28 @@ definition.
 <li>l</li>
 </ul>
 ````````````````````````````````
+
+A list item can begin with at most one blank line, also when the
+second one has spaces or tabs.
+
+```````````````````````````````` example
+-
+  
+  foo
+.
+<ul>
+<li></li>
+</ul>
+<p>foo</p>
+````````````````````````````````
+
+```````````````````````````````` example
+1.
+→
+   foo
+.
+<ol>
+<li></li>
+</ol>
+<p>foo</p>
+````````````````````````````````
