@@ -445,7 +445,10 @@ int cmark_node_get_list_start(cmark_node *node) {
 }
 
 int cmark_node_set_list_start(cmark_node *node, int start) {
-  if (node == NULL || start < 0) {
+  // The parser limits start numbers to 9 digits (see parse_list_marker);
+  // larger values can overflow the int list_number incremented per item
+  // by the CommonMark and man renderers (e.g. INT_MAX with two items).
+  if (node == NULL || start < 0 || start > 999999999) {
     return 0;
   }
 

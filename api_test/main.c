@@ -1,3 +1,4 @@
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -257,6 +258,12 @@ static void accessors(test_batch_runner *runner) {
      "set_list_type invalid");
   OK(runner, !cmark_node_set_list_start(bullet_list, -1),
      "set_list_start negative");
+  OK(runner, cmark_node_set_list_start(bullet_list, 999999999),
+     "set_list_start max");
+  OK(runner, !cmark_node_set_list_start(bullet_list, 1000000000),
+     "set_list_start too large");
+  OK(runner, !cmark_node_set_list_start(bullet_list, INT_MAX),
+     "set_list_start INT_MAX");
 
   cmark_node_free(doc);
 }
